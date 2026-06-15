@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking & Komplain - Tunas Toyota</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-red: #eb0a1e;
+            --text-dark: #333;
+            --text-muted: #777;
+            --bg-color: #f4f7f6;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; padding: 0; background-color: var(--bg-color); }
+        
+        .mobile-app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        .content { padding: 20px; }
+        .page-title { font-size: 18px; font-weight: 900; color: var(--text-dark); margin-bottom: 20px; }
+        
+        .card { background:#fff; padding:15px; border-radius:15px; border:1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        
+        .badge-stok { font-size: 10px; background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 6px; font-weight: bold; }
+        
+        .btn-red { background: var(--primary-red); color: white; border: none; padding: 10px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 12px; flex: 1; }
+        .btn-outline { background: transparent; color: var(--primary-red); border: 1px solid var(--primary-red); padding: 10px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 12px; flex: 1; }
+
+        .section-title { font-size: 15px; font-weight: 800; color: var(--text-dark); margin: 25px 0 10px; }
+        
+        .section-note { padding: 15px; border-radius: 12px; background: #f9f9f9; border: 1px solid #eee; color: var(--text-muted); font-size: 12px; text-align: center; }
+
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; max-width: 480px; width: 100%; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; text-decoration: none; }
+        .nav-item span { font-size: 10px; font-weight: 600; }
+        .nav-item.active { color: var(--primary-red); }
+    </style>
+</head>
+<body>
+
+<div class="mobile-app">
+    <main class="content">
+        <div class="page-title">Status Pesanan & Komplain</div>
+        
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:10px;">
+                <div>
+                    <div style="font-weight:bold; font-size:14px;">Toyota Avanza G</div>
+                    <div style="font-size:11px; color:var(--text-muted);">Invoice: #INV-2026-001</div>
+                </div>
+                <span class="badge-stok">Selesai</span>
+            </div>
+            <div id="formKomplain" style="display:none; margin-top:15px;" class="card">
+    <textarea id="komplainInput" class="form-control" placeholder="Tulis keluhan Anda di sini..." style="width:100%; height:80px; padding:10px; border-radius:10px; border:1px solid #ddd;"></textarea>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+        <button class="btn-outline" onclick="document.getElementById('formKomplain').style.display='none'">Batal</button>
+        <button class="btn-red" onclick="kirimKomplain()">Kirim Komplain</button>
+    </div>
+</div>
+
+            <div style="margin-top:15px; display:flex; gap:10px;">
+                <button class="btn-outline" onclick="downloadInvoice('INV-2026-001')">
+                    <i class="fa-solid fa-download"></i> Invoice
+                </button>
+                <button class="btn-red" onclick="bukaKomplain()">
+                    <i class="fa-solid fa-headset"></i> Komplain
+                </button>
+            </div>
+        </div>
+
+        <div class="section-title">Riwayat Komplain</div>
+        <div id="complaintList" class="section-note">
+            Belum ada riwayat komplain aktif.
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+        <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+        <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+        <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+</div>
+
+<script>
+    function downloadInvoice(id) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        doc.setFontSize(18);
+        doc.text("TUNAS TOYOTA INVOICE", 20, 20);
+        doc.setFontSize(12);
+        doc.text("Nomor Invoice: " + id, 20, 30);
+        doc.text("Terima kasih atas kepercayaan Anda.", 20, 40);
+        
+        doc.save(id + ".pdf");
+    }
+
+   async function kirimKomplain() {
+    const customer = "Customer Tes"; 
+    const tipe = "Layanan";
+    const isi = document.getElementById('komplainInput').value;
+
+    if (!isi) return alert("Tulis keluhan Anda!");
+
+    try {
+        const res = await fetch('http://localhost/customer_pov/api/api_kirim_komplain.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ customer_name: customer, complaint_type: tipe, message: isi })
+        });
+
+        const data = await res.json();
+        console.log("Respons Server:", data); // <--- CEK INI DI CONSOLE F12
+
+        if (data.ok) {
+            alert(data.message);
+            location.reload(); 
+        } else {
+            alert("Error: " + data.message);
+        }
+    } catch (e) {
+        console.error("Gagal Fetch:", e);
+        alert("Gagal terhubung ke API. Pastikan XAMPP nyala dan path folder benar.");
+    }
+}
+
+// Fungsi untuk load data saat halaman dibuka
+async function loadRiwayat() {
+    const res = await fetch('http://localhost/customer_pov/api/api_riwayat_komplain.php?name=Customer Tes');
+    const data = await res.json();
+    
+    const container = document.getElementById('complaintList');
+    container.innerHTML = data.map(c => `
+        <div style="margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px;">
+            <div style="font-size:11px; color:var(--text-muted);">${c.created_at}</div>
+            <div style="font-weight:bold;">${c.message}</div>
+            <span class="badge-stok" style="background:#fff3e0; color:#ef6c00;">${c.status}</span>
+        </div>
+    `).join('');
+}
+function bukaKomplain() {
+    const form = document.getElementById('formKomplain');
+    form.style.display = (form.style.display === 'none') ? 'block' : 'none';
+}
+
+// Panggil loadRiwayat saat halaman dimuat
+document.addEventListener('DOMContentLoaded', () => {
+    loadRiwayat();
+});
+</script>
+
+</body>
+</html>

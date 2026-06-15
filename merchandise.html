@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunas Toyota - Merchandise</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-red: #eb0a1e;
+      --text-dark: #333;
+      --text-muted: #777;
+      --bg-color: #f4f7f6;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 0; background-color: var(--bg-color); }
+    a { text-decoration: none; color: inherit; }
+
+    .mobile-app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 70px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .header-customer {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #eee;
+    }
+    .header-customer .brand { font-weight: 900; font-size: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+    .header-customer .brand span { color: var(--primary-red); }
+
+    .content { padding: 10px 15px 20px 15px; }
+    .page-title { font-size: 18px; font-weight: 900; color: var(--text-dark); margin: 10px 0 6px; }
+    .page-subtitle { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 12px;
+      border: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 280px; /* Dinaikkan agar muat banyak info */
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .product-name { font-weight: 900; font-size: 13px; color: var(--text-dark); line-height: 1.2; }
+    
+    /* Style untuk area info tambahan */
+    .product-details-box {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .detail-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding-bottom: 2px; margin-bottom: 2px; }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .detail-row b { color: var(--text-dark); }
+
+    .product-price { font-size: 13px; color: var(--primary-red); font-weight: 900; margin-top: 4px;}
+
+    .btn-red {
+      background: var(--primary-red);
+      color: white;
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .btn-red:hover { background: #c8102e; }
+
+    .form-control { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #ddd; font-size: 11px; background: #fff; font-weight: 600;}
+
+    /* Badge Stok Mini */
+    .stock-badges { display: flex; gap: 4px; margin-top: 2px; }
+    .badge-mini { font-size: 9px; padding: 3px 6px; border-radius: 4px; font-weight: 800; flex: 1; text-align: center; }
+    .bg-cabang { background: #e3f2fd; color: #1565c0; }
+    .bg-tam { background: #fff3e0; color: #e65100; }
+
+    .section-note {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(235,10,30,0.08), rgba(0,0,0,0.02));
+      border: 1px solid rgba(235,10,30,0.15);
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      max-width: 480px;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; }
+    .nav-item span { font-size: 10px; font-weight: 600; }
+    .nav-item.active { color: var(--primary-red); }
+  </style>
+</head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <div class="brand">
+        <img src="image/download.png" style="height: 35px; width: auto; object-fit: contain;">
+      </div>
+      <div style="font-size: 18px; color: var(--text-muted);"><i class="fa-regular fa-bell"></i></div>
+    </header>
+
+    <main class="content">
+      <div class="page-title">Merchandise Toyota</div>
+      <div class="page-subtitle">Tanya stok & harga via WhatsApp</div>
+
+      <div id="loadingIndicator" style="text-align:center; padding: 40px 20px; font-size:12px; color:var(--text-muted);">
+        <i class="fa-solid fa-circle-notch fa-spin" style="font-size:24px; margin-bottom:10px; color:var(--primary-red);"></i><br>
+        Memuat katalog eksklusif...
+      </div>
+
+      <div class="product-grid" id="merchGrid">
+      </div>
+
+      <div class="section-note">
+        Catatan: Harga dan ketersediaan bisa berubah. Klik tombol “Tanya via WA” untuk cek stok terbaru.
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item active"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <script>
+    const NOMOR_WA_AI = "6281234567890"; // GANTI DENGAN NOMOR WA ANDA
+    let rawData = [];
+    let groupedMerch = [];
+
+    function extractNumber(priceStr) {
+      if (!priceStr) return 0;
+      return parseInt(String(priceStr).replace(/[^0-9]/g, '')) || 0;
+    }
+
+    function formatRupiah(angka) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    function groupDataByName(data) {
+      const groups = {};
+      data.forEach(item => {
+        const name = item.name.trim();
+        if (!groups[name]) {
+          groups[name] = { name: name, image: item.image, variants: [] };
+        }
+        groups[name].variants.push(item);
+      });
+      return Object.values(groups);
+    }
+
+    function cardMerch(group, groupIndex) {
+      const def = group.variants[0]; 
+      
+      let imageSrc = 'https://placehold.co/400x300/fff/eb0a1e?text=No+Image';
+      if (group.image && group.image !== 'NULL') {
+        if(group.image.startsWith('http')) {
+          imageSrc = group.image;
+        } else {
+          imageSrc = 'http://localhost/sales_pov/' + group.image; 
+        }
+      }
+      
+      let sizeOptions = group.variants.map((v, i) => {
+        const sizeLabel = v.size ? v.size : 'All Size';
+        return `<option value="${i}">Ukuran: ${sizeLabel}</option>`;
+      }).join('');
+
+      return `
+        <div class="product-card" id="card-${groupIndex}">
+          <img src="${imageSrc}" alt="${group.name}">
+          
+          <div class="product-name">${group.name}</div>
+          
+          <div class="product-details-box">
+            <div class="detail-row"><span>Part No:</span> <b class="part-number-display">${def.part_number || '-'}</b></div>
+            <div class="detail-row"><span>Indent:</span> <b class="ket-indent-display" style="color:#d35400;">${def.ket_indent || '-'}</b></div>
+            
+            </div>
+          
+          <select class="form-control" onchange="updateCardVariant(this, ${groupIndex})">
+            ${sizeOptions}
+          </select>
+
+          <div class="stock-badges">
+            <div class="badge-mini bg-cabang">Cabang: <span class="stock-cabang-display">${def.stock_cabang || 0}</span></div>
+            <div class="badge-mini bg-tam">TAM: <span class="stock-tam-display">${def.stock_tam || 0}</span></div>
+          </div>
+
+          <div class="product-price price-display">${formatRupiah(extractNumber(def.retail_price))}</div>
+          
+          <button class="btn-red btn-request" onclick="pesanWA('${group.name}', '${def.size || 'All Size'}', '${def.retail_price}', '${def.part_number || '-'}', '${def.ket_indent || '-'}')">
+            <i class="fa-brands fa-whatsapp"></i> Tanya via WA
+          </button>
+        </div>
+      `;
+    }
+
+    function updateCardVariant(selectElem, groupIndex) {
+      const variantIndex = selectElem.value;
+      const variant = groupedMerch[groupIndex].variants[variantIndex];
+      const card = document.getElementById(`card-${groupIndex}`);
+
+      // Update Teks Info
+      card.querySelector('.part-number-display').textContent = variant.part_number || '-';
+      card.querySelector('.ket-indent-display').textContent = variant.ket_indent || '-';
+      card.querySelector('.price-display').textContent = formatRupiah(extractNumber(variant.retail_price));
+      
+      // Update Stok
+      card.querySelector('.stock-cabang-display').textContent = variant.stock_cabang || 0;
+      card.querySelector('.stock-tam-display').textContent = variant.stock_tam || 0;
+      
+      // Update Action WA
+      const btn = card.querySelector('.btn-request');
+      btn.setAttribute('onclick', `pesanWA('${groupedMerch[groupIndex].name}', '${variant.size || 'All Size'}', '${variant.retail_price}', '${variant.part_number || '-'}', '${variant.ket_indent || '-'}')`);
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('merchGrid');
+      grid.innerHTML = '';
+      
+      if (groupedMerch.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1 / -1; text-align:center; padding: 20px; color:var(--text-muted);">Belum ada merchandise yang tersedia saat ini.</div>';
+        return;
+      }
+
+      groupedMerch.forEach((group, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = cardMerch(group, index);
+        grid.appendChild(wrapper.firstElementChild);
+      });
+    }
+
+    // Fungsi klik tombol WA dengan parameter Ket Indent tambahan
+    function pesanWA(namaBarang, size, harga, partNumber, ketIndent) {
+      const text = `Halo, saya tertarik dengan Merchandise Toyota:\n\n*Barang:* ${namaBarang}\n*Part No:* ${partNumber}\n*Ukuran:* ${size}\n*Harga:* ${formatRupiah(extractNumber(harga))}\n*Status Indent:* ${ketIndent}\n\nApakah bisa dibantu proses pemesanannya?`;
+      const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    async function fetchMerchandiseData() {
+      const loading = document.getElementById('loadingIndicator');
+      try {
+        const response = await fetch('http://localhost/sales_pov/api/api_merchandise.php');
+        const json = await response.json();
+
+        if (json.ok) {
+            rawData = json.data;
+            groupedMerch = groupDataByName(rawData);
+            loading.style.display = 'none';
+            renderGrid();
+        } else {
+            loading.innerHTML = `<span style="color:var(--primary-red);"><i class="fa-solid fa-triangle-exclamation"></i> Gagal memuat data katalog.</span>`;
+        }
+      } catch (error) {
+        console.error("Error Fetch:", error);
+        loading.innerHTML = '<span style="color:var(--primary-red);"><i class="fa-solid fa-link-slash"></i> Gagal terhubung ke server database. Pastikan XAMPP menyala.</span>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchMerchandiseData);
+  </script>
+</body>
+</html>

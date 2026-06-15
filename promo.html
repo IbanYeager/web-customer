@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunas Toyota - Promo Spesial</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-red: #eb0a1e;
+      --text-dark: #333;
+      --text-muted: #777;
+      --bg-color: #f4f7f6;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 0; background-color: var(--bg-color); }
+    a { text-decoration: none; color: inherit; }
+
+    .mobile-app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; padding-bottom: 70px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    
+    .header-customer { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee; }
+    .header-customer .brand { font-weight: 900; font-size: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+    
+    .content { padding: 10px 15px 20px 15px; }
+    .page-title { font-size: 18px; font-weight: 900; color: var(--text-dark); margin: 10px 0 6px; }
+    .page-subtitle { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
+
+    /* List Promo */
+    .promo-list { display: flex; flex-direction: column; gap: 20px; }
+    .promo-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee; }
+    .promo-img { width: 100%; height: 180px; object-fit: cover; background: #111; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; font-weight: bold; position: relative; }
+    .promo-badge { position: absolute; top: 15px; left: 15px; background: var(--primary-red); color: white; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .promo-content { padding: 15px; }
+    .promo-title { font-weight: 900; font-size: 16px; color: var(--text-dark); margin-bottom: 8px; }
+    .promo-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px; }
+    .btn-red { background: var(--primary-red); color: white; width: 100%; padding: 10px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+
+    .bottom-nav { position: fixed; bottom: 0; max-width: 480px; width: 100%; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; }
+    .nav-item span { font-size: 10px; font-weight: 600; }
+    .nav-item.active { color: var(--primary-red); }
+  </style>
+</head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <div class="brand">
+        <img src="image/download.png" style="height: 35px; width: auto; object-fit: contain;" alt="Toyota">
+      </div>
+      <div style="font-size: 18px; color: var(--text-muted);"><i class="fa-regular fa-bell"></i></div>
+    </header>
+
+    <main class="content">
+      <div class="page-title">Promo Spesial</div>
+      <div class="page-subtitle">Penawaran terbaik khusus untuk Anda bulan ini.</div>
+
+      <div class="promo-list">
+        <div class="promo-card">
+          <div class="promo-img" style="background: linear-gradient(135deg, #002c5f, #0056b3);">
+            <span class="promo-badge">Terbatas</span>
+            Year End Sale!
+          </div>
+          <div class="promo-content">
+            <div class="promo-title">Bawa Pulang Avanza DP 15 Juta!</div>
+            <div class="promo-desc">Promo akhir tahun. Dapatkan kemudahan DP super ringan mulai 15 Juta atau angsuran 3 Jutaan. Berlaku untuk pemesanan bulan ini.</div>
+            <button class="btn-red" onclick="hubungiAI('Klaim Promo DP 15 Juta Avanza')"><i class="fa-brands fa-whatsapp"></i> Klaim Promo Ini</button>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div class="promo-img" style="background: linear-gradient(135deg, #111, #333);">
+            <span class="promo-badge">Gratis Asuransi</span>
+            Paket Spektakuler
+          </div>
+          <div class="promo-content">
+            <div class="promo-title">Gratis Asuransi 2 Tahun + Bunga 0%</div>
+            <div class="promo-desc">Khusus pembelian Rush dan Raize. Nikmati bunga 0% hingga 2 tahun dan gratis layanan T-Care (servis berkala).</div>
+            <button class="btn-red" onclick="hubungiAI('Klaim Promo Paket Spektakuler Rush/Raize')"><i class="fa-brands fa-whatsapp"></i> Klaim Promo Ini</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+  <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+  <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+  <a href="promo.html" class="nav-item active"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+  <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+</nav>
+  </div>
+
+  <script>
+    const NOMOR_WA_AI = "6281234567890"; // GANTI DENGAN NOMOR WA ANDA
+    function hubungiAI(topik) {
+      const pesan = `Halo, saya lihat ada *${topik}* di Showroom Digital Anda. Boleh minta perhitungan lengkapnya?`;
+      const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunas Toyota - Showroom Digital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-red: #eb0a1e; /* Merah Toyota */
+      --text-dark: #333;
+      --text-muted: #777;
+      --bg-color: #f4f7f6;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 0; background-color: var(--bg-color); }
+    a { text-decoration: none; color: inherit; }
+    
+    .mobile-app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; padding-bottom: 70px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    
+    /* Header Customer */
+    .header-customer { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee; }
+    .header-customer .brand { font-weight: 900; font-size: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+    .header-customer .brand span { color: var(--primary-red); }
+    
+    /* Banner Promo */
+    .banner-container { padding: 15px; }
+    .banner { background: linear-gradient(135deg, #111, #333); border-radius: 15px; padding: 20px; color: white; position: relative; overflow: hidden; }
+    .banner h2 { margin: 0 0 5px 0; font-size: 22px; z-index: 2; position: relative; }
+    .banner p { margin: 0 0 15px 0; font-size: 12px; opacity: 0.8; z-index: 2; position: relative; }
+    .btn-white { background: white; color: var(--text-dark); padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 12px; display: inline-block; z-index: 2; position: relative; border: none; cursor: pointer; }
+    
+    /* Menu Utama (Grid) */
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 15px 20px 15px; }
+    .menu-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer; }
+    .menu-icon { width: 50px; height: 50px; background: #f8f9fa; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; color: var(--primary-red); transition: 0.2s; }
+    .menu-item:hover .menu-icon { background: #feecee; }
+    .menu-text { font-size: 11px; font-weight: 600; color: var(--text-dark); }
+
+    /* Card Umum */
+    .card { background:#fff; padding:15px; border-radius:15px; border:1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+
+    /* Daftar Mobil Pilihan */
+    .section-title { padding: 0 15px; margin: 10px 0; font-size: 16px; font-weight: 800; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; }
+    .section-title a { font-size: 12px; color: var(--primary-red); font-weight: 600; }
+    
+    .car-slider { display: flex; overflow-x: auto; padding: 0 15px 20px 15px; gap: 15px; scroll-snap-type: x mandatory; }
+    .car-slider::-webkit-scrollbar { display: none; }
+    .car-card { min-width: 220px; background: #f8f9fa; border-radius: 15px; padding: 15px; scroll-snap-align: start; position: relative; border: 1px solid #eee; }
+    .car-card img { width: 100%; height: 100px; object-fit: contain; margin-bottom: 10px; }
+    .car-name { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+    .car-price { color: var(--text-muted); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .btn-red { background: var(--primary-red); color: white; width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+    /* Bottom Nav (Khusus Customer) */
+    .bottom-nav { position: fixed; bottom: 0; max-width: 480px; width: 100%; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; }
+    .nav-item span { font-size: 10px; font-weight: 600; }
+    .nav-item.active { color: var(--primary-red); }
+  </style>
+</head>
+<body>
+
+<div class="mobile-app">
+  
+ <header class="header-customer">
+  <div class="brand">
+    <img src="image/download.png" style="height: 35px; width: auto; object-fit: contain;">
+  </div>
+  <div style="font-size: 18px; color: var(--text-muted);"><i class="fa-regular fa-bell"></i></div>
+</header>
+
+  <div class="banner-container">
+    <div class="banner">
+      <i class="fa-solid fa-percent" style="position: absolute; right: -20px; bottom: -20px; font-size: 120px; opacity: 0.1; color: white;"></i>
+      <h2>Promo Akhir Tahun!</h2>
+      <p>DP Ringan mulai 10% & Gratis Asuransi 2 Tahun.</p>
+      <button class="btn-white" onclick="hubungiAI('Promo Akhir Tahun')">Klaim Promo</button>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    <a href="mobil.html" class="menu-item">
+      <div class="menu-icon"><i class="fa-solid fa-car"></i></div>
+      <span class="menu-text">Katalog Mobil</span>
+    </a>
+    <a href="#" class="menu-item" onclick="hubungiAI('Booking Test Drive')">
+      <div class="menu-icon"><i class="fa-solid fa-key"></i></div>
+      <span class="menu-text">Test Drive</span>
+    </a>
+    <a href="merchandise.html" class="menu-item">
+      <div class="menu-icon"><i class="fa-solid fa-gift"></i></div>
+      <span class="menu-text">Merchandise</span>
+    </a>
+    <a href="tracking.html" class="nav-item">
+      <div class="menu-icon"><i class="fa-solid fa-truck-fast"></i></div>
+      <span class="menu-text">Status</span>
+    </a>
+    <a href="#" class="menu-item" onclick="hubungiAI('Tanya Simulasi Kredit')">
+      <div class="menu-icon"><i class="fa-brands fa-whatsapp"></i></div>
+      <span class="menu-text">Tanya Kiara</span>
+    </a>
+  </div>
+
+  <div class="section-title">
+    Status Terkini <a href="tracking.html">Lihat Semua</a>
+  </div>
+  <div id="homeComplaintStatus" style="padding: 0 15px 20px 15px;">
+    <div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">
+      <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat status...
+    </div>
+  </div>
+
+  <div class="section-title">
+    Rekomendasi Mobil <a href="mobil.html">Lihat Semua</a>
+  </div>
+  
+  <div class="car-slider">
+    <div class="car-card">
+      <img src="https://placehold.co/400x200/fff/eb0a1e?text=All+New+Avanza" alt="Avanza">
+      <div class="car-name">All New Avanza</div>
+      <div class="car-price">Mulai Rp 237 Jutaan</div>
+      <button class="btn-red" onclick="hubungiAI('Info All New Avanza')">Minta Simulasi</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://placehold.co/400x200/fff/eb0a1e?text=Innova+Zenix" alt="Zenix">
+      <div class="car-name">Kijang Innova Zenix</div>
+      <div class="car-price">Mulai Rp 425 Jutaan</div>
+      <button class="btn-red" onclick="hubungiAI('Info Innova Zenix')">Minta Simulasi</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+  <a href="index.html" class="nav-item  active"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+  <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+  <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+  <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+</nav>
+
+</div>
+
+<script>
+  const NOMOR_WA_AI = "6282119004796"; 
+  
+  function hubungiAI(topik = '') {
+    let pesan = `Halo, saya mengunjungi website Showroom Tunas Toyota Kiaracondong. Bisa saya mendapat informasi?`;
+    if(topik !== '') {
+        pesan = `Halo, saya mengunjungi website Showroom Tunas Toyota Kiaracondong. Saya ingin informasi tentang *${topik}*.`;
+    }
+    const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(pesan)}`;
+    window.open(url, '_blank');
+  }
+
+  // FUNGSI UNTUK MEMUAT KOMPLAIN TERAKHIR KE BERANDA
+  async function loadLatestStatus() {
+    try {
+      const res = await fetch('http://localhost/customer_pov/api/api_riwayat_komplain.php?name=Customer Tes');
+      const data = await res.json();
+      const container = document.getElementById('homeComplaintStatus');
+
+      // Jika ada komplain di database
+      if (data && data.length > 0) {
+        const latest = data[0]; // Hanya ambil data urutan pertama (paling baru)
+        
+        // Menentukan warna badge status
+        let badgeColor = "background: #fff3e0; color: #ef6c00;"; // Menunggu/Diproses (Oranye)
+        if(latest.status === 'Selesai') badgeColor = "background: #e8f5e9; color: #2e7d32;"; // Selesai (Hijau)
+
+        container.innerHTML = `
+          <a href="tracking.html" style="display:block; text-decoration:none;">
+            <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="flex: 1; padding-right: 10px;">
+                <div style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">Update Terakhir: ${latest.created_at}</div>
+                <div style="font-weight:bold; font-size:13px; color:var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;">
+                  "${latest.message}"
+                </div>
+              </div>
+              <span style="font-size: 10px; ${badgeColor} padding: 4px 8px; border-radius: 6px; font-weight: bold; white-space:nowrap;">
+                ${latest.status}
+              </span>
+            </div>
+          </a>
+        `;
+      } else {
+        // Jika belum pernah komplain
+        container.innerHTML = `
+          <div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">
+            Belum ada pesanan atau komplain aktif.
+          </div>
+        `;
+      }
+    } catch (e) {
+      console.error("Gagal memuat status terkini:", e);
+      document.getElementById('homeComplaintStatus').innerHTML = `
+        <div class="card" style="text-align:center; font-size:12px; color:var(--primary-red);">
+          Gagal memuat status. Pastikan XAMPP nyala.
+        </div>
+      `;
+    }
+  }
+
+  // Panggil fungsi saat web di-refresh
+  document.addEventListener('DOMContentLoaded', loadLatestStatus);
+</script>
+
+</body>
+</html>

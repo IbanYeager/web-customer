@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunas Toyota - Katalog Mobil</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-red: #eb0a1e;
+      --text-dark: #333;
+      --text-muted: #777;
+      --bg-color: #f4f7f6;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 0; background-color: var(--bg-color); }
+    a { text-decoration: none; color: inherit; }
+
+    .mobile-app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; padding-bottom: 70px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    
+    .header-customer { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee; }
+    .header-customer .brand { font-weight: 900; font-size: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+    
+    .content { padding: 10px 15px 20px 15px; }
+    .page-title { font-size: 18px; font-weight: 900; color: var(--text-dark); margin: 10px 0 6px; }
+    .page-subtitle { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
+
+    /* Filter Kategori */
+    .category-filter { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 15px; }
+    .category-filter::-webkit-scrollbar { display: none; }
+    .filter-btn { padding: 6px 15px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { background: var(--primary-red); color: white; border-color: var(--primary-red); }
+
+    /* Grid Mobil */
+    .car-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    .car-card { background: #f8f9fa; border-radius: 15px; padding: 15px; border: 1px solid #eee; display: flex; flex-direction: column; position: relative; }
+    .car-card img { width: 100%; height: 160px; object-fit: contain; margin-bottom: 10px; }
+    .car-type { position: absolute; top: 15px; right: 15px; background: #eef3fb; color: #002c5f; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+    .car-name { font-weight: 900; font-size: 18px; color: var(--text-dark); margin-bottom: 4px; }
+    .car-price { font-size: 14px; color: var(--primary-red); font-weight: 800; margin-bottom: 15px; }
+    
+    .btn-group { display: flex; gap: 10px; }
+    .btn-red { background: var(--primary-red); color: white; width: 100%; padding: 10px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 12px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+    .btn-outline { background: transparent; color: var(--primary-red); border: 1px solid var(--primary-red); width: 100%; padding: 10px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 12px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+
+    .bottom-nav { position: fixed; bottom: 0; max-width: 480px; width: 100%; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; }
+    .nav-item span { font-size: 10px; font-weight: 600; }
+    .nav-item.active { color: var(--primary-red); }
+  </style>
+</head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <div class="brand">
+        <img src="image/download.png" style="height: 35px; width: auto; object-fit: contain;" alt="Toyota">
+      </div>
+      <div style="font-size: 18px; color: var(--text-muted);"><i class="fa-regular fa-bell"></i></div>
+    </header>
+
+    <main class="content">
+      <div class="page-title">Pilih Mobil Impianmu</div>
+      <div class="page-subtitle">Temukan line-up Toyota terbaik untuk setiap kebutuhan.</div>
+
+      <div class="category-filter">
+        <button class="filter-btn active">Semua Model</button>
+        <button class="filter-btn">MPV</button>
+        <button class="filter-btn">SUV</button>
+        <button class="filter-btn">Hatchback</button>
+        <button class="filter-btn">Sedan</button>
+      </div>
+
+      <div class="car-grid">
+        <div class="car-card">
+          <span class="car-type">MPV</span>
+          <img src="https://placehold.co/600x300/fff/eb0a1e?text=All+New+Avanza" alt="Avanza">
+          <div class="car-name">All New Avanza</div>
+          <div class="car-price">Mulai Rp 237.100.000</div>
+          <div class="btn-group">
+            <button class="btn-outline" onclick="hubungiAI('Brosur All New Avanza')"><i class="fa-solid fa-file-pdf"></i> Brosur</button>
+            <button class="btn-red" onclick="hubungiAI('Simulasi Kredit All New Avanza')"><i class="fa-brands fa-whatsapp"></i> Tanya Promo</button>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-type">SUV</span>
+          <img src="https://placehold.co/600x300/fff/eb0a1e?text=Rush+GR+Sport" alt="Rush">
+          <div class="car-name">Rush GR Sport</div>
+          <div class="car-price">Mulai Rp 282.700.000</div>
+          <div class="btn-group">
+            <button class="btn-outline" onclick="hubungiAI('Brosur Rush GR Sport')"><i class="fa-solid fa-file-pdf"></i> Brosur</button>
+            <button class="btn-red" onclick="hubungiAI('Simulasi Kredit Rush GR Sport')"><i class="fa-brands fa-whatsapp"></i> Tanya Promo</button>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <span class="car-type">Hatchback</span>
+          <img src="https://placehold.co/600x300/fff/eb0a1e?text=Agya+GR+Sport" alt="Agya">
+          <div class="car-name">All New Agya</div>
+          <div class="car-price">Mulai Rp 167.900.000</div>
+          <div class="btn-group">
+            <button class="btn-outline" onclick="hubungiAI('Brosur All New Agya')"><i class="fa-solid fa-file-pdf"></i> Brosur</button>
+            <button class="btn-red" onclick="hubungiAI('Simulasi Kredit All New Agya')"><i class="fa-brands fa-whatsapp"></i> Tanya Promo</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+  <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+  <a href="mobil.html" class="nav-item active"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+  <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+  <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+</nav>
+  </div>
+
+  <script>
+    const NOMOR_WA_AI = "6281234567890"; // GANTI DENGAN NOMOR WA ANDA
+    function hubungiAI(topik) {
+      const pesan = `Halo, saya mengunjungi website Showroom Digital. Saya tertarik dan butuh info terkait: *${topik}*. Bisa dibantu detailnya?`;
+      const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
