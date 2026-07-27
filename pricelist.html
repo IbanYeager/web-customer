@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Daftar Harga OTR Mobil Toyota Jawa Barat - Update harga terbaru untuk semua model Toyota." />
+  <title>Tunas Toyota - PriceList OTR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <link rel="stylesheet" href="styles/pricelist.css">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+</head>
+
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <div class="brand">
+        <img src="image/download.png" alt="Tunas Toyota">
+      </div>
+      <div class="header-actions">
+        <button class="btn-share"
+          onclick="sharePage('Tunas Toyota - PriceList OTR', 'Cek harga terbaru mobil Toyota di sini!')">
+          <i class="fa-solid fa-share-nodes"></i> Bagikan
+        </button>
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-title animate-fade-up">PriceList OTR</div>
+      <div class="page-subtitle animate-fade-up delay-1">Harga on-the-road terbaru untuk seluruh model Toyota.</div>
+
+      <!-- Search and Filter Wrap -->
+      <div class="animate-fade-up delay-2" style="display:flex; gap:10px; margin-bottom:16px;">
+        <div class="search-bar" style="flex:1; margin-bottom:0;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" class="form-control" placeholder="Cari mobil...">
+        </div>
+        <button class="btn-filter" onclick="openFilterModal()">
+          <i class="fa-solid fa-sliders"></i> Filter
+        </button>
+      </div>
+
+      <!-- Info bar -->
+      <div class="section-header-row animate-fade-up delay-3">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <h3 class="section-title">Daftar Unit</h3>
+          <i class="fa-solid fa-circle-question" style="color:var(--primary-red); cursor:pointer; font-size:15px;"
+            onclick="openInfoModal()" title="Keterangan Tipe"></i>
+        </div>
+        <span class="result-badge" id="resultBadge">
+          <i class="fa-solid fa-spinner fa-spin"></i> Memuat...
+        </span>
+      </div>
+
+      <!-- List container -->
+      <div id="pricelistContainer"></div>
+    </div>
+
+    <!-- Global FAB -->
+    <a href="#" class="global-fab" onclick="hubungiAI('Halo, saya butuh bantuan'); return false;">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item active"><i
+          class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <!-- Modal Penjelasan Paket Pricelist -->
+  <div class="modal-overlay" id="infoModalOverlay" onclick="closeInfoModalOutside(event)" style="z-index: 1000;">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">
+        <i class="fa-solid fa-circle-question"></i>
+        <span>Keterangan Kategori & Paket Mobil</span>
+      </div>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon icon-reguler"><i class="fa-solid fa-car"></i></div>
+          <div class="info-content">
+            <div class="info-name">Paket Reguler</div>
+            <div class="info-desc">Tipe mobil Toyota standar resmi dengan pilihan warna normal bawaan pabrik serta
+              kelengkapan orisinil pabrikan.</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon icon-prime"><i class="fa-solid fa-crown"></i></div>
+          <div class="info-content">
+            <div class="info-name">Paket Prime</div>
+            <div class="info-desc">Varian mobil dengan status premium, pilihan warna khusus (Premium/Special Color) yang
+              membutuhkan biaya tambahan, atau layanan garansi eksklusif.</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon icon-ntco"><i class="fa-solid fa-bolt"></i></div>
+          <div class="info-content">
+            <div class="info-name">Paket NTCO (Non-TCO)</div>
+            <div class="info-desc">Model basic / fleet murni tanpa paket aksesoris tambahan opsional (Toyota
+              Customization Option) dari dealer/pabrik.</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-close-modal" onclick="closeInfoModal()">Tutup Keterangan</button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageLightbox" class="lightbox-overlay" onclick="closeLightbox(event)" style="z-index: 1100;">
+    <div class="lightbox-content-wrapper">
+      <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+      <img id="lightboxImage" src="" alt="Full size image">
+    </div>
+  </div>
+
+  <!-- Modal Filter -->
+  <div class="modal-overlay" id="filterModalOverlay" onclick="closeFilterModalOutside(event)" style="z-index: 1000;">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--text-dark); letter-spacing:-0.3px;">Filter
+          Pencarian</h3>
+        <i class="fa-solid fa-xmark" style="font-size:20px; color:var(--text-muted); cursor:pointer;"
+          onclick="closeFilterModal()"></i>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <div
+          style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;">
+          Kategori Order</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" id="filterOrderGroup">
+          <div class="filter-pill active" data-val="reguler" onclick="selectFilterOrder(this)">Reguler</div>
+          <div class="filter-pill" data-val="prime" onclick="selectFilterOrder(this)">Prime</div>
+          <div class="filter-pill" data-val="ntco" onclick="selectFilterOrder(this)">NTCO</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <div
+          style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;">
+          Tipe
+          Bodi</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" id="filterBodyGroup">
+          <div class="filter-pill active" data-val="semua" onclick="selectFilterBody(this)">Semua</div>
+          <div class="filter-pill" data-val="mpv" onclick="selectFilterBody(this)">MPV</div>
+          <div class="filter-pill" data-val="suv" onclick="selectFilterBody(this)">SUV</div>
+          <div class="filter-pill" data-val="hatchback" onclick="selectFilterBody(this)">Hatchback</div>
+          <div class="filter-pill" data-val="sedan" onclick="selectFilterBody(this)">Sedan</div>
+          <div class="filter-pill" data-val="commercial" onclick="selectFilterBody(this)">Commercial</div>
+        </div>
+      </div>
+
+      <button class="btn-red" onclick="applyFilter()" style="padding:14px; font-size:14px;">
+        <i class="fa-solid fa-check"></i> Terapkan Filter
+      </button>
+    </div>
+  </div>
+
+  <script>
+
+  </script>
+  <script src="js/pricelist.js"></script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+
+</html>

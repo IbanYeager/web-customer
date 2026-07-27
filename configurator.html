@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Car Configurator Toyota - Simulasikan warna dan lihat galeri interior mobil Toyota pilihan Anda." />
+  <title>Tunas Toyota - Car Configurator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/car-colors.js"></script>
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+  </head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <a href="mobil.html" class="header-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <h3 id="carTitle" class="header-title" style="margin:0; text-align:center;">Memuat...</h3>
+      <div class="header-actions">
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="config-view animate-fade-up">
+        <img id="carImg" src="" class="config-img" onerror="this.src='image/mobil/avanza.webp'" style="cursor:zoom-in;" onclick="openSingleLightbox(this.src)">
+    </div>
+
+    <div class="content" style="padding-top: 0;">
+        <div id="colorPaletteSection">
+            <div class="config-section-label">PILIH WARNA (SIMULASI)</div>
+            <div class="color-palette animate-fade-up delay-1" id="colorPaletteContainer">
+                <!-- Diisi melalui Javascript -->
+            </div>
+            <div id="colorName" class="color-name-label">Warna Asli</div>
+        </div>
+
+        <div id="interiorGallerySection" style="position:relative;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <div class="config-section-label" style="text-align:left;">GALERI INTERIOR</div>
+                <div style="display:flex; gap:8px;">
+                    <button class="gallery-nav-btn" onclick="scrollGallery(-1)" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="gallery-nav-btn" onclick="scrollGallery(1)" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="interior-gallery animate-fade-up delay-2" id="interiorGalleryContainer">
+                <!-- Diisi melalui Javascript -->
+                <div style="font-size:12px; color:var(--text-muted); font-style:italic;">Memuat foto interior...</div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 24px;"></div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="config-bottom-bar animate-fade-up delay-3">
+        <div>
+            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">Total Estimasi</div>
+            <div id="totalPrice" style="font-size:18px; font-weight:900; color:var(--text-dark); letter-spacing:-0.3px;">Rp 0</div>
+        </div>
+        <button class="btn-red" style="padding:12px 26px; width:auto;" onclick="hubungiWA()"><i class="fa-brands fa-whatsapp"></i> Pesan Sekarang</button>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item active"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <!-- Lightbox Modal untuk Interior -->
+  <div id="lightboxModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(5,8,18,0.92); backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:center; flex-direction:column;" onclick="closeLightbox()">
+      <div style="position:absolute; top:20px; right:20px; color:white; font-size:40px; cursor:pointer; font-weight:100; line-height:1;">&times;</div>
+      <div id="lightboxPrev" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:white; font-size:36px; cursor:pointer; padding:20px; user-select:none;" onclick="event.stopPropagation(); changeLightbox(-1)">&#10094;</div>
+      <div id="lightboxNext" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); color:white; font-size:36px; cursor:pointer; padding:20px; user-select:none;" onclick="event.stopPropagation(); changeLightbox(1)">&#10095;</div>
+      <img id="lightboxImg" src="" style="max-width:85%; max-height:85%; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.5); object-fit:contain;" onclick="event.stopPropagation()">
+      <div style="color:white; margin-top:16px; font-size:13px; letter-spacing:1px; opacity:0.8;">Ketuk di luar gambar untuk menutup</div>
+  </div>
+
+  <script>
+    let basePrice = 0;
+    let carModel = '';
+    let currentInteriors = [];
+    let currentLightboxIndex = 0;
+
+    const formatRupiah = (angka) => {
+        if (!angka || angka <= 0) return 'Rp 0';
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency', currency: 'IDR', minimumFractionDigits: 0
+        }).format(angka);
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        carModel = params.get('car') || 'Avanza';
+
+        document.getElementById('carTitle').innerText = 'Toyota ' + carModel;
+
+        try {
+            const res = await fetch('api/api_katalog_mobil.php?kategori=REGULAR');
+            const json = await res.json();
+            if (json.ok) {
+                const car = json.data.find(c => c.model.toLowerCase() === carModel.toLowerCase());
+                if (car) {
+                    basePrice = parseFloat(car.harga_mulai) || 0;
+                    const defaultImg = car.brosur_gambar || `image/mobil/${car.model.toLowerCase().replace(/ /g,'-')}.webp`;
+                    document.getElementById('carImg').src = defaultImg;
+
+                    // Render warna & interior dari car-colors.js
+                    renderColorPalette(defaultImg);
+                    renderInteriorGallery();
+                    updateTotal();
+                }
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    });
+
+    function renderColorPalette(defaultImg) {
+        const container = document.getElementById('colorPaletteContainer');
+        const colorNameEl = document.getElementById('colorName');
+        container.innerHTML = '';
+
+        // Pencarian case-insensitive (AGYA == Agya)
+        let colors = [];
+        if (typeof carColorData !== 'undefined') {
+            const key = Object.keys(carColorData).find(k => carModel.toLowerCase().includes(k.toLowerCase()));
+            if (key) colors = carColorData[key];
+        }
+
+        // Cek apakah data warna untuk mobil ini ada di car-colors.js
+        if (colors.length > 0) {
+            colorNameEl.innerText = colors[0].name; // Set ke warna pertama
+
+            // Set gambar mobil ke gambar warna pertama
+            document.getElementById('carImg').src = colors[0].img || defaultImg;
+
+            colors.forEach((c, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'color-btn' + (idx === 0 ? ' active' : '');
+                btn.style.background = c.hex;
+                btn.title = c.name;
+                // Jika warnanya putih, beri border
+                if (c.hex.toLowerCase() === '#ffffff') btn.style.border = '1px solid #ddd';
+
+                btn.onclick = () => {
+                    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    colorNameEl.innerText = c.name;
+                    document.getElementById('carImg').style.filter = ''; // Reset CSS filter
+                    if (c.img && c.img !== 'URL_GAMBAR_DISINI') {
+                        document.getElementById('carImg').src = c.img;
+                    } else {
+                        document.getElementById('carImg').src = defaultImg; // Fallback jika belum diisi
+                    }
+                };
+                container.appendChild(btn);
+            });
+        } else {
+            // Fallback: Mode CSS Filter jika data gambar asli belum ada
+            colorNameEl.innerText = 'Warna Asli';
+            container.innerHTML = `
+                <div class="color-btn active" style="background: conic-gradient(#ef4444, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444);" onclick="changeColorCSS(this, 0, 'Warna Asli', '')"></div>
+                <div class="color-btn" style="background: #ffffff; border:1px solid #ddd;" onclick="changeColorCSS(this, 0, 'Putih', 'grayscale(1) brightness(1.5)')"></div>
+                <div class="color-btn" style="background: #222222;" onclick="changeColorCSS(this, 0, 'Hitam', 'grayscale(1) brightness(0.25)')"></div>
+                <div class="color-btn" style="background: #94a3b8;" onclick="changeColorCSS(this, 0, 'Silver', 'grayscale(1)')"></div>
+            `;
+        }
+    }
+
+    function changeColorCSS(btn, hue, name, extraFilter = '') {
+        document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('colorName').innerText = name;
+
+        const img = document.getElementById('carImg');
+        img.style.filter = `drop-shadow(0 10px 15px rgba(0,0,0,0.1)) hue-rotate(${hue}deg) ${extraFilter}`;
+    }
+
+    function renderInteriorGallery() {
+        const container = document.getElementById('interiorGalleryContainer');
+
+        currentInteriors = [];
+        if (typeof carInteriorData !== 'undefined') {
+            const key = Object.keys(carInteriorData).find(k => carModel.toLowerCase().includes(k.toLowerCase()));
+            if (key) currentInteriors = carInteriorData[key];
+        }
+
+        if (currentInteriors.length > 0) {
+            container.innerHTML = currentInteriors.map((url, idx) => `
+                <div class="interior-card" onclick="openLightbox(${idx})">
+                    <img src="${url}" onerror="this.src='image/mobil/avanza.webp'" />
+                    <div class="zoom-badge">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            container.innerHTML = `<div style="font-size:12px; color:var(--text-muted); font-style:italic;">Belum ada foto interior untuk model ini.</div>`;
+        }
+    }
+
+    function openLightbox(index) {
+        currentLightboxIndex = index;
+        document.getElementById('lightboxImg').src = currentInteriors[currentLightboxIndex];
+
+        // Tampilkan panah navigasi
+        document.getElementById('lightboxPrev').style.display = 'block';
+        document.getElementById('lightboxNext').style.display = 'block';
+
+        document.getElementById('lightboxModal').style.display = 'flex';
+        // Mencegah scroll pada body saat lightbox terbuka
+        document.body.style.overflow = 'hidden';
+    }
+
+    function openSingleLightbox(url) {
+        document.getElementById('lightboxImg').src = url;
+
+        // Sembunyikan panah navigasi
+        document.getElementById('lightboxPrev').style.display = 'none';
+        document.getElementById('lightboxNext').style.display = 'none';
+
+        document.getElementById('lightboxModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function changeLightbox(step) {
+        if (currentInteriors.length === 0) return;
+        currentLightboxIndex += step;
+        if (currentLightboxIndex < 0) currentLightboxIndex = currentInteriors.length - 1;
+        if (currentLightboxIndex >= currentInteriors.length) currentLightboxIndex = 0;
+        document.getElementById('lightboxImg').src = currentInteriors[currentLightboxIndex];
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightboxModal').style.display = 'none';
+        document.getElementById('lightboxImg').src = '';
+        document.body.style.overflow = '';
+    }
+
+    function scrollGallery(direction) {
+        const container = document.getElementById('interiorGalleryContainer');
+        const scrollAmount = container.clientWidth;
+        container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+
+    function updateTotal() {
+        document.getElementById('totalPrice').innerText = formatRupiah(basePrice);
+    }
+
+    function hubungiWA() {
+        const color = document.getElementById('colorName').innerText;
+        const total = document.getElementById('totalPrice').innerText;
+
+        let pesan = `Halo, saya tertarik dengan *Toyota ${carModel}* warna *${color}*.%0A`;
+        pesan += `Estimasi Harga: *${total}*.%0A%0A`;
+        pesan += `Bisa tolong bantu simulasikan kreditnya?`;
+
+        const url = `https://wa.me/${NOMOR_WA_AI}?text=${pesan}`;
+        window.open(url, '_blank');
+    }
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+</html>

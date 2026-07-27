@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Garasi Saya - Daftar mobil Toyota yang Anda simpan untuk dibandingkan atau dibeli." />
+  <title>Tunas Toyota - Garasi Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+  <script src="js/specs.js"></script>
+</head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <a href="index.html" class="header-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <div class="header-title">Garasi Saya</div>
+      <div class="header-actions">
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+        <div class="page-title animate-fade-up">Mobil Impian Anda</div>
+        <p class="page-subtitle animate-fade-up delay-1">Daftar mobil yang Anda simpan untuk dibandingkan atau dibeli.</p>
+
+        <div id="garasiContainer" class="car-grid">
+            <div class="empty-state" style="grid-column: 1 / -1;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Memuat garasi...
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderGarasi();
+    });
+
+    const formatRupiah = (angka) => {
+        if (!angka || angka <= 0) return '-';
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency', currency: 'IDR', minimumFractionDigits: 0
+        }).format(angka);
+    };
+
+    function renderGarasi() {
+        const container = document.getElementById('garasiContainer');
+        const saved = JSON.parse(localStorage.getItem('toyota_wishlist')) || [];
+
+        if (saved.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1; padding: 48px 20px;">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <div style="font-size:15px; font-weight:800; color:var(--text-dark);">Garasi Masih Kosong</div>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:8px; line-height:1.5;">Jelajahi katalog dan klik tombol hati (wishlist) untuk menyimpan mobil incaran Anda ke dalam garasi.</p>
+                    <a href="mobil.html" class="btn-red" style="display:inline-flex; width:auto; margin-top:18px; padding:11px 26px; text-decoration:none;">Eksplorasi Mobil</a>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        saved.forEach((modelName, idx) => {
+            const mobilData = (typeof specsData !== 'undefined' && specsData[modelName]) || {
+                harga: 0,
+                tag: 'Tersedia',
+                img: getUnitImage(modelName)
+            };
+
+            html += `
+            <div class="car-card animate-fade-up" style="animation-delay: ${idx * 0.06}s;">
+                <div class="wishlist-btn active" onclick="removeFromGarasi(event, '${modelName}')" title="Hapus dari garasi">
+                  <i class="fa-solid fa-trash" style="color: white; font-size: 11px;"></i>
+                </div>
+                <div class="car-tag">${mobilData.tag}</div>
+                <img src="image/mobil/${getUnitImage(modelName)}" alt="${modelName}" class="car-img" onerror="this.src='image/download.png'">
+                <div class="car-info">
+                  <div class="car-name">${modelName}</div>
+                  <div class="car-price">Mulai ${formatRupiah(mobilData.harga)}</div>
+                  <button class="btn-detail" onclick="window.location.href='mobil.html'">Detail Mobil</button>
+                </div>
+            </div>`;
+        });
+
+        container.innerHTML = html;
+    }
+
+    function removeFromGarasi(e, modelName) {
+        e.stopPropagation();
+        let saved = JSON.parse(localStorage.getItem('toyota_wishlist')) || [];
+        saved = saved.filter(m => m !== modelName);
+        localStorage.setItem('toyota_wishlist', JSON.stringify(saved));
+        renderGarasi();
+    }
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+</html>

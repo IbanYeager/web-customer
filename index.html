@@ -1,208 +1,949 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Kiaracondong - Showroom digital resmi. Katalog mobil, promo, simulasi kredit, dan layanan purna jual." />
   <title>Tunas Toyota - Showroom Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --primary-red: #eb0a1e; /* Merah Toyota */
-      --text-dark: #333;
-      --text-muted: #777;
-      --bg-color: #f4f7f6;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { margin: 0; padding: 0; background-color: var(--bg-color); }
-    a { text-decoration: none; color: inherit; }
-    
-    .mobile-app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; padding-bottom: 70px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
-    
-    /* Header Customer */
-    .header-customer { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee; }
-    .header-customer .brand { font-weight: 900; font-size: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
-    .header-customer .brand span { color: var(--primary-red); }
-    
-    /* Banner Promo */
-    .banner-container { padding: 15px; }
-    .banner { background: linear-gradient(135deg, #111, #333); border-radius: 15px; padding: 20px; color: white; position: relative; overflow: hidden; }
-    .banner h2 { margin: 0 0 5px 0; font-size: 22px; z-index: 2; position: relative; }
-    .banner p { margin: 0 0 15px 0; font-size: 12px; opacity: 0.8; z-index: 2; position: relative; }
-    .btn-white { background: white; color: var(--text-dark); padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 12px; display: inline-block; z-index: 2; position: relative; border: none; cursor: pointer; }
-    
-    /* Menu Utama (Grid) */
-    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 15px 20px 15px; }
-    .menu-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer; }
-    .menu-icon { width: 50px; height: 50px; background: #f8f9fa; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; color: var(--primary-red); transition: 0.2s; }
-    .menu-item:hover .menu-icon { background: #feecee; }
-    .menu-text { font-size: 11px; font-weight: 600; color: var(--text-dark); }
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
 
-    /* Card Umum */
-    .card { background:#fff; padding:15px; border-radius:15px; border:1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
-
-    /* Daftar Mobil Pilihan */
-    .section-title { padding: 0 15px; margin: 10px 0; font-size: 16px; font-weight: 800; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; }
-    .section-title a { font-size: 12px; color: var(--primary-red); font-weight: 600; }
-    
-    .car-slider { display: flex; overflow-x: auto; padding: 0 15px 20px 15px; gap: 15px; scroll-snap-type: x mandatory; }
-    .car-slider::-webkit-scrollbar { display: none; }
-    .car-card { min-width: 220px; background: #f8f9fa; border-radius: 15px; padding: 15px; scroll-snap-align: start; position: relative; border: 1px solid #eee; }
-    .car-card img { width: 100%; height: 100px; object-fit: contain; margin-bottom: 10px; }
-    .car-name { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
-    .car-price { color: var(--text-muted); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
-    .btn-red { background: var(--primary-red); color: white; width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
-
-    /* Bottom Nav (Khusus Customer) */
-    .bottom-nav { position: fixed; bottom: 0; max-width: 480px; width: 100%; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
-    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; }
-    .nav-item span { font-size: 10px; font-weight: 600; }
-    .nav-item.active { color: var(--primary-red); }
-  </style>
 </head>
+
 <body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <div class="brand">
+        <img src="image/download.png" alt="Tunas Toyota">
+      </div>
+      <div class="header-actions">
+        <div class="bell-icon"><i class="fa-regular fa-bell"></i></div>
+      </div>
+    </header>
 
-<div class="mobile-app">
-  
- <header class="header-customer">
-  <div class="brand">
-    <img src="image/download.png" style="height: 35px; width: auto; object-fit: contain;">
+    <!-- Hero Welcome -->
+    <section class="hero-welcome">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">Showroom Digital Resmi</div>
+          <h1 class="hero-headline">Wujudkan Mobil<br>Impian Anda.</h1>
+          <p class="hero-sub">Katalog lengkap, simulasi kredit instan, tukar tambah, hingga layanan purna jual — semua
+            dalam satu genggaman.</p>
+          <div class="hero-cta-row">
+            <a href="mobil.html" class="btn-red hero-btn-primary"><i class="fa-solid fa-car"></i> Jelajahi Katalog</a>
+
+          </div>
+          <div class="hero-stats" data-stagger>
+            <div class="hero-stat"><b>35+</b><span>Model Mobil</span></div>
+            <div class="hero-stat"><b>10000+</b><span>Unit Terjual</span></div>
+            <div class="hero-stat"><b id="heroAvgRating">4.7★</b><span>Rating Pelanggan</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-glow"></div>
+          <div class="hero-visual-stage" id="heroCarStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Banner Slider -->
+    <div class="banner-slider" id="bannerSlider">
+      <div class="banner-wrapper">
+        <div class="banner" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
+          <div class="banner-orb banner-orb-1"></div>
+          <div class="banner-orb banner-orb-2"></div>
+          <div class="banner-content">
+            <div class="banner-badge"><i class="fa-solid fa-circle-notch fa-spin"></i> MEMUAT...</div>
+            <h2 style="opacity:0.5">Promo Spesial</h2>
+            <p style="opacity:0.5">Memuat data promo terbaru...</p>
+            <button class="btn-premium" onclick="hubungiAI('Promo Spesial')" style="opacity:0.8">
+              Klaim Sekarang <span class="btn-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="banner-dots" id="bannerDots"></div>
+
+    <!-- Menu Utama (8 Fitur Utama Berwarna) -->
+    <div class="menu-grid">
+      <a href="mobil.html" class="menu-item animate-fade-up delay-1">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(220,38,38,0.08)); color: #ef4444;">
+          <i class="fa-solid fa-car"></i>
+        </div>
+        <span class="menu-text">Mobil Baru</span>
+      </a>
+
+      <a href="olx.html" class="menu-item animate-fade-up delay-2">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(234,88,12,0.08)); color: #ea580c;">
+          <i class="fa-solid fa-car-side"></i>
+        </div>
+        <span class="menu-text" style="font-weight:800; color:var(--text-dark);">Mobil Bekas (OLX)</span>
+      </a>
+
+      <a href="pricelist.html" class="menu-item animate-fade-up delay-3">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(147,51,234,0.08)); color: #9333ea;">
+          <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+        <span class="menu-text">Price List</span>
+      </a>
+
+      <a href="promo.html" class="menu-item animate-fade-up delay-4">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(22,163,74,0.08)); color: #16a34a;">
+          <i class="fa-solid fa-percent"></i>
+        </div>
+        <span class="menu-text">Promo Spesial</span>
+      </a>
+
+      <a href="kalkulator.html" class="menu-item animate-fade-up delay-5">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(217,119,6,0.08)); color: #d97706;">
+          <i class="fa-solid fa-calculator"></i>
+        </div>
+        <span class="menu-text">Simulasi Kredit</span>
+      </a>
+
+      <a href="tradein.html" class="menu-item animate-fade-up delay-6">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(8,145,178,0.08)); color: #0891b2;">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        </div>
+        <span class="menu-text">Tukar Tambah</span>
+      </a>
+
+      <a href="#" onclick="openMToyotaModal('Booking Service'); return false;"
+        class="menu-item animate-fade-up delay-7">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(219,39,119,0.08)); color: #db2777;">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+        <span class="menu-text">Booking Service</span>
+      </a>
+
+      <a href="garasi.html" class="menu-item animate-fade-up delay-8">
+        <div class="menu-icon"
+          style="background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(79,70,229,0.08)); color: #4f46e5;">
+          <i class="fa-solid fa-warehouse"></i>
+        </div>
+        <span class="menu-text">Garasi Saya</span>
+      </a>
+    </div>
+
+    <!-- Status Terkini -->
+    <div class="section-title">
+      Status Terkini <a href="tracking.html">Lihat Semua</a>
+    </div>
+    <div id="homeComplaintStatus" style="padding: 0 20px 20px 20px;">
+      <div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">
+        <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat status...
+      </div>
+    </div>
+
+    <!-- Rekomendasi Mobil -->
+    <div class="section-title">
+      Rekomendasi Mobil <a href="mobil.html">Lihat Semua</a>
+    </div>
+    <div class="car-slider" id="carSlider">
+      <div class="car-card" style="min-width: 220px;">
+        <div class="loading-shimmer" style="width: 100%; height: 100px; border-radius: 10px; margin-bottom: 12px;">
+        </div>
+        <div class="loading-shimmer" style="height: 15px; width: 70%; margin-bottom: 6px;"></div>
+        <div class="loading-shimmer" style="height: 12px; width: 50%; margin-bottom: 12px;"></div>
+        <div class="loading-shimmer" style="height: 36px; border-radius: 10px;"></div>
+      </div>
+      <div class="car-card" style="min-width: 220px;">
+        <div class="loading-shimmer" style="width: 100%; height: 100px; border-radius: 10px; margin-bottom: 12px;">
+        </div>
+        <div class="loading-shimmer" style="height: 15px; width: 70%; margin-bottom: 6px;"></div>
+        <div class="loading-shimmer" style="height: 12px; width: 50%; margin-bottom: 12px;"></div>
+        <div class="loading-shimmer" style="height: 36px; border-radius: 10px;"></div>
+      </div>
+    </div>
+
+    <!-- Mobil Bekas (OLX) -->
+    <div class="section-title" style="margin-top: 8px;">
+      Mobil Bekas Pilihan <a href="olx.html">Lihat Semuanya</a>
+    </div>
+    <div class="car-slider" id="indexMobilBekasSlider">
+      <div class="loading-shimmer" style="height: 140px; border-radius: 12px; width: 100%;"></div>
+    </div>
+
+    <!-- Berita & Tips -->
+    <div class="section-title">
+      Berita & Tips Otomotif
+    </div>
+    <div class="news-list">
+      <a href="#" class="news-item">
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=300&q=80" alt="Tips" class="news-thumb">
+        <div class="news-content">
+          <div class="news-tag">Tips</div>
+          <h4 class="news-title">5 Cara Merawat Cat Mobil Agar Selalu Mengkilap</h4>
+          <span class="news-date">10 Juli 2026</span>
+        </div>
+      </a>
+      <a href="#" class="news-item">
+        <img src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=300&q=80" alt="Berita"
+          class="news-thumb">
+        <div class="news-content">
+          <div class="news-tag">Berita</div>
+          <h4 class="news-title">Toyota Kembali Dominasi Penjualan Q2 Tahun Ini</h4>
+          <span class="news-date">08 Juli 2026</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Testimonial -->
+    <!-- Apa Kata Pelanggan -->
+    <div class="section-title"
+      style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <span>Apa Kata Pelanggan</span>
+        <span id="sectionAvgRatingBadge" style="font-size:13px; font-weight:700; color:#f59e0b; margin-left:8px;"><i
+            class="fa-solid fa-star"></i> 4.7 / 5.0 (12 Ulasan)</span>
+      </div>
+      <button class="btn-tulis-ulasan" onclick="openReviewModal()">
+        <i class="fa-solid fa-pen-to-square"></i> Tulis Ulasan
+      </button>
+    </div>
+    <div class="testimonial-slider" id="testimonialSliderContainer">
+      <div class="testimonial-card">
+        <div class="testi-header">
+          <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="testi-info">
+            <h4>Budi Santoso</h4>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Innova Zenix V
+              Hybrid</div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+        <div class="testi-text">"Mantap euy salesnya ramah pisan, mas Hendra ngebantu banget dari pengajuan berkas ampe
+          unit Zenix dikirim ke rumah pas 3 hari. Bonus kaca film ama karpetnya juga komplit. Hatur nuhun Tunas Toyota
+          Kircon!"</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-header">
+          <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="testi-info">
+            <h4>Siti Aminah</h4>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Tukar Tambah
+              Avanza ke Veloz</div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+        <div class="testi-text">"Niatnya cuma mau tanya2 promo trade in Avanza lama, malah kepikat penawaran harga tukar
+          tambah nya yang lumayan tinggi dibanding tempat lain. Prosesnya ga ribet dan ga ada biaya aneh2. Sukses
+          terus!"</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-header">
+          <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="testi-info">
+            <h4>Rizky Aditya</h4>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Service Berkala
+              Yaris Cross</div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+        <div class="testi-text">"Pertama kali servis berkala di sini via booking web. Pas dateng gaperlu antri lama,
+          pengerjaan cepet dan mekaniknya jelasin detail kondisi oli ama rem. Ruang tunggu nyaman dingin gratis kopi
+          juga 👍"</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-header">
+          <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="testi-info">
+            <h4>Ahmad Dahlan</h4>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Fortuner 2.8 VRZ
+            </div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+        <div class="testi-text">"Proses kredit Fortuner di sini paling gercep. Data dibantu sampe approve leasing cuma 2
+          hari. Unit dateng mulus kinclong. Recomended lah dealer kiaracondong."</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-header">
+          <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="testi-info">
+            <h4>Dewi Kartika</h4>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Raize 1.0 Turbo G
+            </div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+        <div class="testi-text">"Mobil pertama akuuu 🥳 Mbak salesnya sabar bgt ngejelasin fitur2 Raize pas test drive.
+          STNK ama plat nomer juga terbit sesuai janji. Makasih banyak yaaa"</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-header">
+          <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="testi-info">
+            <h4>Hendra Wijaya</h4>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Service & Cat Body
+              Repair</div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+        <div class="testi-text">"Servis rutin plus benerin bemper lecet beres dalam beberapa hari kerja. Hasil
+          pengerjaan cat nya rapi bgt ga belang. Pelayanan bengkelnya top."</div>
+      </div>
+    </div>
+
+    <!-- Video Showcase -->
+    <div class="section-title">
+      Virtual Tour <a href="#" onclick="hubungiAI('Virtual Tour')">Tanya Detail</a>
+    </div>
+    <div class="video-showcase" onclick="window.open('https://www.youtube.com/@ToyotaIndonesia', '_blank')">
+      <img src="image/mobil/zenix.webp" alt="Virtual Tour Showroom Tunas Toyota"
+        style="object-fit:cover; background:#0f172a;">
+      <div class="play-btn-pulse"><i class="fa-solid fa-play"></i></div>
+    </div>
+
+    <!-- Lokasi & Kontak -->
+    <div class="location-card">
+      <i class="fa-solid fa-map-location-dot bg-icon"></i>
+      <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <h3>Tunas Toyota Kiaracondong</h3>
+      <p>Jl. Terusan Kiaracondong No.47, Kb. Kangkung, Kec. Kiaracondong, Kota Bandung, Jawa Barat 40275<br>
+        Senin &ndash; Jumat (08:30 &ndash; 16:30)<br>
+        Sabtu (08:30 &ndash; 14:30)
+      </p>
+      <div class="location-actions">
+        <button class="btn-white" onclick="window.open('https://maps.app.goo.gl/KGw85uUK5TQVK9R86', '_blank')"><i
+            class="fa-solid fa-map"></i> Peta</button>
+        <button class="btn-white" onclick="hubungiAI('Lokasi Dealer')"><i class="fa-brands fa-whatsapp"
+            style="color:#25D366"></i> Chat</button>
+      </div>
+    </div>
+
+    <!-- Global FAB -->
+    <a href="#" class="global-fab" onclick="hubungiAI('Halo, saya butuh bantuan'); return false;">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Baru</span></a>
+      <a href="olx.html" class="nav-item"><i class="fa-solid fa-car-side"></i><span>Bekas</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
   </div>
-  <div style="font-size: 18px; color: var(--text-muted);"><i class="fa-regular fa-bell"></i></div>
-</header>
 
-  <div class="banner-container">
-    <div class="banner">
-      <i class="fa-solid fa-percent" style="position: absolute; right: -20px; bottom: -20px; font-size: 120px; opacity: 0.1; color: white;"></i>
-      <h2>Promo Akhir Tahun!</h2>
-      <p>DP Ringan mulai 10% & Gratis Asuransi 2 Tahun.</p>
-      <button class="btn-white" onclick="hubungiAI('Promo Akhir Tahun')">Klaim Promo</button>
+  <!-- Modal konfirmasi mTOYOTA -->
+  <div class="custom-modal-overlay" id="bookingModal">
+    <div class="custom-modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+      <h3>Pindah ke mTOYOTA?</h3>
+      <p id="mToyotaModalText">Untuk menikmati layanan Booking Service, Anda akan diarahkan untuk mengunduh atau membuka
+        aplikasi resmi <strong>mTOYOTA</strong>.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeBookingModal()">Batal</button>
+        <button class="btn-confirm" onclick="goToMToyota()">Lanjutkan</button>
+      </div>
     </div>
   </div>
 
-  <div class="menu-grid">
-    <a href="mobil.html" class="menu-item">
-      <div class="menu-icon"><i class="fa-solid fa-car"></i></div>
-      <span class="menu-text">Katalog Mobil</span>
-    </a>
-    <a href="#" class="menu-item" onclick="hubungiAI('Booking Test Drive')">
-      <div class="menu-icon"><i class="fa-solid fa-key"></i></div>
-      <span class="menu-text">Test Drive</span>
-    </a>
-    <a href="merchandise.html" class="menu-item">
-      <div class="menu-icon"><i class="fa-solid fa-gift"></i></div>
-      <span class="menu-text">Merchandise</span>
-    </a>
-    <a href="tracking.html" class="nav-item">
-      <div class="menu-icon"><i class="fa-solid fa-truck-fast"></i></div>
-      <span class="menu-text">Status</span>
-    </a>
-    <a href="#" class="menu-item" onclick="hubungiAI('Tanya Simulasi Kredit')">
-      <div class="menu-icon"><i class="fa-brands fa-whatsapp"></i></div>
-      <span class="menu-text">Tanya Kiara</span>
-    </a>
-  </div>
+  <!-- Modal Tulis Ulasan Pelanggan -->
+  <div class="modal-overlay" id="reviewModalOverlay" onclick="closeReviewModalOutside(event)" style="z-index: 1000;">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--text-dark); letter-spacing:-0.3px;">
+          <i class="fa-solid fa-star" style="color:#f59e0b; margin-right:6px;"></i> Tulis Ulasan Anda
+        </h3>
+        <i class="fa-solid fa-xmark" style="font-size:20px; color:var(--text-muted); cursor:pointer;"
+          onclick="closeReviewModal()"></i>
+      </div>
 
-  <div class="section-title">
-    Status Terkini <a href="tracking.html">Lihat Semua</a>
-  </div>
-  <div id="homeComplaintStatus" style="padding: 0 15px 20px 15px;">
-    <div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">
-      <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat status...
+      <form id="reviewForm" onsubmit="submitReview(event)" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--text-dark); display:block; margin-bottom:6px;">Nama
+            Lengkap *</label>
+          <input type="text" id="revNama" class="form-control" placeholder="Contoh: Budi Santoso" required
+            style="width:100%;">
+        </div>
+
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--text-dark); display:block; margin-bottom:6px;">Unit
+            Mobil / Kota (Opsional)</label>
+          <input type="text" id="revSubtitle" class="form-control" placeholder="Contoh: Pembeli Innova Zenix - Bandung"
+            style="width:100%;">
+        </div>
+
+        <div>
+          <label
+            style="font-size:12px; font-weight:700; color:var(--text-dark); display:block; margin-bottom:6px;">Berikan
+            Rating Bintang *</label>
+          <div class="star-rating-picker" id="starRatingPicker">
+            <i class="fa-solid fa-star active" data-val="1" onclick="setReviewRating(1)"></i>
+            <i class="fa-solid fa-star active" data-val="2" onclick="setReviewRating(2)"></i>
+            <i class="fa-solid fa-star active" data-val="3" onclick="setReviewRating(3)"></i>
+            <i class="fa-solid fa-star active" data-val="4" onclick="setReviewRating(4)"></i>
+            <i class="fa-solid fa-star active" data-val="5" onclick="setReviewRating(5)"></i>
+            <span id="starRatingText" style="font-size:13px; font-weight:700; color:#f59e0b; margin-left:8px;">5.0 / 5
+              (Sangat Puas)</span>
+          </div>
+        </div>
+
+        <div>
+          <label
+            style="font-size:12px; font-weight:700; color:var(--text-dark); display:block; margin-bottom:6px;">Ulasan /
+            Pengalaman Anda *</label>
+          <textarea id="revUlasan" class="form-control" rows="3"
+            placeholder="Ceritakan pengalaman Anda membeli atau menservis mobil di Tunas Toyota..." required
+            style="width:100%; font-family:inherit; resize:vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-red" id="btnSubmitReview"
+          style="padding:14px; font-size:14px; margin-top:6px;">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Ulasan Saya
+        </button>
+      </form>
     </div>
   </div>
 
-  <div class="section-title">
-    Rekomendasi Mobil <a href="mobil.html">Lihat Semua</a>
-  </div>
-  
-  <div class="car-slider">
-    <div class="car-card">
-      <img src="https://placehold.co/400x200/fff/eb0a1e?text=All+New+Avanza" alt="Avanza">
-      <div class="car-name">All New Avanza</div>
-      <div class="car-price">Mulai Rp 237 Jutaan</div>
-      <button class="btn-red" onclick="hubungiAI('Info All New Avanza')">Minta Simulasi</button>
-    </div>
+  <script>
+    // NOMOR_WA_AI, hubungiAI, formatRupiah, getUnitImage → js/utils.js
 
-    <div class="car-card">
-      <img src="https://placehold.co/400x200/fff/eb0a1e?text=Innova+Zenix" alt="Zenix">
-      <div class="car-name">Kijang Innova Zenix</div>
-      <div class="car-price">Mulai Rp 425 Jutaan</div>
-      <button class="btn-red" onclick="hubungiAI('Info Innova Zenix')">Minta Simulasi</button>
-    </div>
-  </div>
-
-  <nav class="bottom-nav">
-  <a href="index.html" class="nav-item  active"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
-  <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
-  <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
-  <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
-</nav>
-
-</div>
-
-<script>
-  const NOMOR_WA_AI = "6282119004796"; 
-  
-  function hubungiAI(topik = '') {
-    let pesan = `Halo, saya mengunjungi website Showroom Tunas Toyota Kiaracondong. Bisa saya mendapat informasi?`;
-    if(topik !== '') {
-        pesan = `Halo, saya mengunjungi website Showroom Tunas Toyota Kiaracondong. Saya ingin informasi tentang *${topik}*.`;
+    function openMToyotaModal(serviceName) {
+      const modalText = document.getElementById('mToyotaModalText');
+      if (modalText) {
+        modalText.innerHTML = `Untuk menikmati layanan ${serviceName}, Anda akan diarahkan untuk mengunduh atau membuka aplikasi resmi <strong>mTOYOTA</strong>.`;
+      }
+      document.getElementById('bookingModal').classList.add('show');
     }
-    const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(pesan)}`;
-    window.open(url, '_blank');
-  }
+    function closeBookingModal() { document.getElementById('bookingModal').classList.remove('show'); }
+    function goToMToyota() {
+      closeBookingModal();
 
-  // FUNGSI UNTUK MEMUAT KOMPLAIN TERAKHIR KE BERANDA
-  async function loadLatestStatus() {
-    try {
-      const res = await fetch('http://localhost/customer_pov/api/api_riwayat_komplain.php?name=Customer Tes');
-      const data = await res.json();
-      const container = document.getElementById('homeComplaintStatus');
+      // Deteksi OS pengguna (iOS atau Android/Lainnya)
+      const userAgent = navigator.userAgent || navigator.vendor || window.opera;
 
-      // Jika ada komplain di database
-      if (data && data.length > 0) {
-        const latest = data[0]; // Hanya ambil data urutan pertama (paling baru)
-        
-        // Menentukan warna badge status
-        let badgeColor = "background: #fff3e0; color: #ef6c00;"; // Menunggu/Diproses (Oranye)
-        if(latest.status === 'Selesai') badgeColor = "background: #e8f5e9; color: #2e7d32;"; // Selesai (Hijau)
+      // Jika pengguna menggunakan perangkat iOS
+      if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+        window.open("https://apps.apple.com/id/app/mtoyota/id1480809215", "_blank");
+      } else {
+        // Default ke Google Play Store (Android)
+        window.open("https://play.google.com/store/apps/details?id=com.toyota.m&hl=id", "_blank");
+      }
+    }
 
-        container.innerHTML = `
-          <a href="tracking.html" style="display:block; text-decoration:none;">
-            <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-              <div style="flex: 1; padding-right: 10px;">
-                <div style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">Update Terakhir: ${latest.created_at}</div>
-                <div style="font-weight:bold; font-size:13px; color:var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;">
-                  "${latest.message}"
+    async function loadLatestStatus() {
+      try {
+        const res = await fetch('api/api_riwayat_komplain.php?name=Customer Tes');
+        const data = await res.json();
+        const container = document.getElementById('homeComplaintStatus');
+        if (!container) return;
+
+        if (data && data.length > 0) {
+          const latest = data[0];
+          const badgeCls = latest.status === 'Selesai' ? 'done' : 'waiting';
+
+          container.innerHTML = `
+            <a href="#" onclick="hubungiAI('Komplain Pelanggan'); return false;" style="display:block; text-decoration:none;">
+              <div class="status-card">
+                <div style="flex: 1; padding-right: 10px; min-width: 0;">
+                  <div class="status-date">Update Terakhir: ${latest.created_at}</div>
+                  <div class="status-message">"${latest.message}"</div>
+                </div>
+                <span class="status-badge ${badgeCls}">${latest.status}</span>
+              </div>
+            </a>
+          `;
+        } else {
+          container.innerHTML = `<div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">Belum ada pesanan atau komplain aktif.</div>`;
+        }
+      } catch (e) {
+        document.getElementById('homeComplaintStatus').innerHTML = `<div class="card" style="text-align:center; font-size:12px; color:var(--primary-red);">Gagal memuat status. Pastikan XAMPP nyala.</div>`;
+      }
+    }
+
+    async function fetchRecommendations() {
+      const slider = document.getElementById('carSlider');
+      if (!slider) return;
+      try {
+        // Ambil data katalog dan data pricelist secara bersamaan (persis seperti mobil.html)
+        const [resKatalog, resPricelist] = await Promise.all([
+          fetch('api/api_katalog_mobil.php?t=' + Date.now()),
+          fetch('api/api_pricelist.php?t=' + Date.now())
+        ]);
+        const jsonKatalog = await resKatalog.json();
+        const jsonPrice = await resPricelist.json();
+
+        if (jsonKatalog.ok && jsonKatalog.data.length > 0) {
+          let data = jsonKatalog.data;
+          let pricelistData = (jsonPrice.ok && jsonPrice.data) ? jsonPrice.data : [];
+
+          // Petakan harga dari pricelistData (persis sama dengan logika mobil.html)
+          data.forEach(car => {
+            const rawVariants = pricelistData.filter(p =>
+              (p.model || '').trim().toLowerCase().startsWith(car.model.trim().toLowerCase())
+            );
+
+            if (rawVariants.length > 0) {
+              const firstVariant = rawVariants[0];
+              const firstPrice = firstVariant.harga_mt > 0
+                ? firstVariant.harga_mt
+                : (firstVariant.harga_at > 0 ? firstVariant.harga_at : firstVariant.harga);
+
+              if (firstPrice > 0) {
+                car.harga_mulai = firstPrice;
+              }
+            }
+          });
+
+          // Cek versi cache sesi
+          if (sessionStorage.getItem('tunas_rec_v') !== 'reg_v5') {
+            sessionStorage.removeItem('tunas_user_recommendations');
+            sessionStorage.setItem('tunas_rec_v', 'reg_v5');
+          }
+
+          let savedModels = null;
+          try {
+            savedModels = JSON.parse(sessionStorage.getItem('tunas_user_recommendations'));
+          } catch (e) { }
+
+          let selected = [];
+          if (Array.isArray(savedModels) && savedModels.length >= 4) {
+            savedModels.forEach(modelName => {
+              const found = data.find(c => c.model === modelName);
+              if (found) selected.push(found);
+            });
+          }
+
+          // Jika belum ada / sesi baru, buat acakan acak unik (Fisher-Yates Shuffle) khusus visitor ini
+          if (selected.length < 4) {
+            const shuffled = [...data];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            selected = shuffled.slice(0, 6);
+            try {
+              sessionStorage.setItem('tunas_user_recommendations', JSON.stringify(selected.map(c => c.model)));
+            } catch (e) { }
+          }
+
+          slider.innerHTML = selected.map((car, idx) => {
+            const fallbackImg = 'image/mobil/' + getUnitImage(car.model);
+            const imgSrc = (car.brosur_gambar && !car.brosur_gambar.includes('undefined')) ? car.brosur_gambar : fallbackImg;
+            return `
+              <div class="car-card" style="animation: fadeInUp 0.5s ease forwards; animation-delay: ${idx * 0.1}s; opacity:0;">
+                <img src="${imgSrc}" alt="${car.model}" onerror="this.onerror=null; this.src='${fallbackImg}'">
+                <div class="car-name">${car.model}</div>
+                <div class="car-price">Mulai ${formatRupiah(car.harga_mulai)}</div>
+                <button class="btn-red" onclick="hubungiAI('Info ${car.model}')">Minta Simulasi</button>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (e) {
+        console.error('Gagal memuat rekomendasi:', e);
+      }
+    }
+
+    async function loadBannerPromo() {
+      try {
+        const res = await fetch('api/api_promo.php');
+        const json = await res.json();
+        const container = document.getElementById('bannerSlider');
+        if (!container) return;
+
+        if (json.ok && json.data.length > 0) {
+          const packages = {};
+          json.data.forEach(item => { if (!packages[item.nama_paket]) packages[item.nama_paket] = item; });
+
+          const bannerStyles = [
+            'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)', 'linear-gradient(135deg, #9f1239 0%, #f43f5e 100%)',
+            'linear-gradient(135deg, #065f46 0%, #10b981 100%)', 'linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%)',
+            'linear-gradient(135deg, #92400e 0%, #f59e0b 100%)'
+          ];
+          const decoIcons = ['fa-solid fa-percent', 'fa-solid fa-gift', 'fa-solid fa-tags', 'fa-solid fa-bolt', 'fa-solid fa-star'];
+          let bannersHtml = [];
+          let idx = 0;
+
+          for (const pkgName in packages) {
+            const promo = packages[pkgName];
+            const dp = promo.tdp || promo.tbp || promo.otf || 0;
+            const desc = `Penawaran spesial untuk paket ${pkgName}. DP mulai dari ${formatRupiah(dp)}.`;
+            const bgStyle = bannerStyles[idx % bannerStyles.length];
+            const iconClass = decoIcons[idx % decoIcons.length];
+
+            bannersHtml.push(`
+              <div class="banner-wrapper">
+                <div class="banner" style="background: ${bgStyle}; background-size: 250% 250%;">
+                  <div class="banner-orb banner-orb-1"></div>
+                  <div class="banner-orb banner-orb-2"></div>
+                  <i class="${iconClass} watermark-icon"></i>
+                  <div class="banner-content">
+                    <div class="banner-badge">PROMO SPESIAL</div>
+                    <h2>${pkgName}</h2>
+                    <p>${desc}</p>
+                    <button class="btn-premium" onclick="hubungiAI('Promo ${pkgName}')">
+                      Klaim Sekarang <span class="btn-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                  </div>
                 </div>
               </div>
-              <span style="font-size: 10px; ${badgeColor} padding: 4px 8px; border-radius: 6px; font-weight: bold; white-space:nowrap;">
-                ${latest.status}
-              </span>
-            </div>
-          </a>
-        `;
-      } else {
-        // Jika belum pernah komplain
-        container.innerHTML = `
-          <div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">
-            Belum ada pesanan atau komplain aktif.
-          </div>
-        `;
+            `);
+            idx++;
+          }
+
+          if (bannersHtml.length > 1) {
+            container.innerHTML = bannersHtml[bannersHtml.length - 1] + bannersHtml.join('') + bannersHtml[0];
+            const dotsContainer = document.getElementById('bannerDots');
+            if (dotsContainer) dotsContainer.innerHTML = bannersHtml.map((_, i) => `<div class="banner-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></div>`).join('');
+
+            const totalReal = bannersHtml.length;
+            const updateDots = () => {
+              const rawIndex = Math.round(container.scrollLeft / container.clientWidth) - 1;
+              const currentIndex = ((rawIndex % totalReal) + totalReal) % totalReal;
+              if (dotsContainer) dotsContainer.querySelectorAll('.banner-dot').forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+            };
+
+            // Set posisi awal ke slide asli pertama (melewati clone)
+            requestAnimationFrame(() => {
+              container.style.scrollBehavior = 'auto';
+              container.scrollLeft = container.clientWidth;
+              setTimeout(() => { container.style.scrollBehavior = 'smooth'; }, 100);
+            });
+
+            let isJumping = false;
+            let scrollTimeout = null;
+            container.addEventListener('scroll', () => {
+              if (isJumping) return;
+              updateDots();
+              // Debounce scroll handler to prevent rapid fire
+              clearTimeout(scrollTimeout);
+              scrollTimeout = setTimeout(() => {
+                if (isJumping) return;
+                const itemWidth = container.clientWidth;
+                if (itemWidth <= 0) return; // Guard against zero-width
+                const maxScrollLeft = container.scrollWidth - itemWidth;
+                // Jika sampai clone terakhir (kanan)
+                if (container.scrollLeft >= maxScrollLeft - 5) {
+                  isJumping = true; container.style.scrollBehavior = 'auto'; container.scrollLeft = itemWidth;
+                  setTimeout(() => { container.style.scrollBehavior = 'smooth'; isJumping = false; }, 100);
+                }
+                // Jika sampai clone pertama (kiri)
+                else if (container.scrollLeft <= 5) {
+                  isJumping = true; container.style.scrollBehavior = 'auto'; container.scrollLeft = maxScrollLeft - itemWidth;
+                  setTimeout(() => { container.style.scrollBehavior = 'smooth'; isJumping = false; }, 100);
+                }
+              }, 50);
+            });
+
+            // Auto-slide otomatis terus ke kanan
+            let autoSlideInterval = setInterval(() => {
+              if (!isJumping && container.clientWidth > 0) container.scrollBy({ left: container.clientWidth, behavior: 'smooth' });
+            }, 4000);
+
+            // Pause auto-slide saat disentuh
+            container.addEventListener('touchstart', () => clearInterval(autoSlideInterval), { passive: true });
+            container.addEventListener('touchend', () => {
+              autoSlideInterval = setInterval(() => {
+                if (!isJumping && container.clientWidth > 0) container.scrollBy({ left: container.clientWidth, behavior: 'smooth' });
+              }, 4000);
+            }, { passive: true });
+          } else if (bannersHtml.length === 1) {
+            container.innerHTML = bannersHtml[0];
+          }
+
+          if (bannersHtml.length > 0) {
+            // Ripple effect (bisa jalan untuk single maupun multi)
+            container.addEventListener('pointerdown', (e) => {
+              const banner = e.target.closest('.banner');
+              if (!banner) return;
+              const ripple = document.createElement('span');
+              const rect = banner.getBoundingClientRect();
+              const size = Math.max(rect.width, rect.height) * 1.2;
+              ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px; height: ${size}px;
+                left: ${e.clientX - rect.left - size / 2}px;
+                top: ${e.clientY - rect.top - size / 2}px;
+                background: rgba(255,255,255,0.25);
+                border-radius: 50%;
+                transform: scale(0); opacity: 1;
+                pointer-events: none; z-index: 10;
+                animation: bannerRipple 0.6s ease-out forwards;
+              `;
+              banner.appendChild(ripple);
+              setTimeout(() => ripple.remove(), 700);
+            });
+          }
+        }
+      } catch (e) {
+        console.error('Gagal memuat banner promo:', e);
       }
-    } catch (e) {
-      console.error("Gagal memuat status terkini:", e);
-      document.getElementById('homeComplaintStatus').innerHTML = `
-        <div class="card" style="text-align:center; font-size:12px; color:var(--primary-red);">
-          Gagal memuat status. Pastikan XAMPP nyala.
-        </div>
-      `;
     }
-  }
 
-  // Panggil fungsi saat web di-refresh
-  document.addEventListener('DOMContentLoaded', loadLatestStatus);
-</script>
+    // Hero carousel — gambar mobil display berganti otomatis (crossfade)
+    function initHeroCarousel() {
+      const stage = document.getElementById('heroCarStage');
+      if (!stage) return;
 
+      const CARS = ['zenix.webp', 'fortuner.webp', 'yaris-cross.webp', 'alphard.webp', 'avanza.webp', 'raize.webp'];
+      const INTERVAL = 3500;
+
+      stage.innerHTML = CARS.map((img, i) =>
+        `<img src="image/mobil/${img}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}"
+           class="hero-car-img${i === 0 ? ' show' : ''}" onerror="this.remove()">`
+      ).join('');
+
+      let current = 0;
+      setInterval(() => {
+        const imgs = stage.querySelectorAll('.hero-car-img');
+        if (imgs.length < 2) return;
+        const next = (current + 1) % imgs.length;
+        imgs[current].classList.remove('show');
+        imgs[next].classList.add('show');
+        current = next;
+      }, INTERVAL);
+    }
+
+    async function loadIndexMobilBekas() {
+      const container = document.getElementById('indexMobilBekasSlider');
+      if (!container) return;
+
+      try {
+        const res = await fetch('api/api_olx.php');
+        const json = await res.json();
+        let data = [];
+        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+          data = json.data;
+        } else {
+          data = JSON.parse(localStorage.getItem('olx_listings')) || [];
+        }
+
+        if (data.length === 0) {
+          container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); padding:16px;">Belum ada mobil bekas terdaftar.</p>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        data.slice(0, 6).forEach(item => {
+          let photo = (item.photos && item.photos.length > 0) ? item.photos[0] : 'image/mobil/avanza.webp';
+
+          let priceFormatted = '';
+          if (item.price >= 1000000) {
+            let juta = item.price / 1000000;
+            priceFormatted = `Rp ${juta.toLocaleString('id-ID')} Juta`;
+          } else {
+            priceFormatted = `Rp ${item.price.toLocaleString('id-ID')}`;
+          }
+
+          const card = document.createElement('div');
+          card.className = 'used-car-card';
+          card.style.cursor = 'pointer';
+          card.onclick = () => window.location.href = `olx.html?id=${item.id}`;
+          card.innerHTML = `
+            <img src="${photo}" alt="${item.name}" onerror="this.src='image/mobil/avanza.webp'">
+            <div class="used-car-price">${priceFormatted}</div>
+            <div class="used-car-name">${item.name} ${item.year ? item.year : ''}</div>
+            <div class="used-car-loc"><i class="fa-solid fa-location-dot"></i> ${item.location || 'Indonesia'}</div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.warn('Gagal memuat data mobil bekas index:', err);
+      }
+    }
+
+    let selectedReviewRating = 5;
+
+    function setReviewRating(val) {
+      selectedReviewRating = val;
+      const stars = document.querySelectorAll('#starRatingPicker i');
+      const text = document.getElementById('starRatingText');
+      const labels = ['Kurang', 'Cukup', 'Bagus', 'Sangat Bagus', '5.0 / 5 (Sangat Puas)'];
+
+      stars.forEach((star, idx) => {
+        if (idx < val) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+      if (text) text.textContent = labels[val - 1];
+    }
+
+    function openReviewModal() {
+      const modal = document.getElementById('reviewModalOverlay');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeReviewModal() {
+      const modal = document.getElementById('reviewModalOverlay');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeReviewModalOutside(e) {
+      if (e.target.id === 'reviewModalOverlay') {
+        closeReviewModal();
+      }
+    }
+
+    async function loadCustomerReviews() {
+      const container = document.getElementById('testimonialSliderContainer');
+      if (!container) return;
+
+      try {
+        const res = await fetch('api/api_review.php?t=' + Date.now());
+        const json = await res.json();
+
+        if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+          // Hitung rata-rata rating asli dari database
+          let sum = 0;
+          json.data.forEach(item => { sum += parseFloat(item.rating) || 5; });
+          let realAvg = (json.avg_rating || (sum / json.data.length)).toFixed(1);
+
+          const heroStat = document.getElementById('heroAvgRating');
+          if (heroStat) {
+            heroStat.textContent = realAvg + '★';
+          }
+
+          const sectionBadge = document.getElementById('sectionAvgRatingBadge');
+          if (sectionBadge) {
+            sectionBadge.innerHTML = `<i class="fa-solid fa-star"></i> ${realAvg} / 5.0 (${json.data.length} Ulasan)`;
+          }
+
+          container.innerHTML = json.data.map(item => {
+            let starsHtml = '';
+            const r = parseFloat(item.rating) || 5;
+            for (let i = 1; i <= 5; i++) {
+              if (i <= r) {
+                starsHtml += '<i class="fa-solid fa-star"></i>';
+              } else if (i - 0.5 <= r) {
+                starsHtml += '<i class="fa-solid fa-star-half-stroke"></i>';
+              } else {
+                starsHtml += '<i class="fa-regular fa-star" style="opacity:0.4;"></i>';
+              }
+            }
+
+            return `
+              <div class="testimonial-card animate-fade-up">
+                <div class="testi-header">
+                  <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+                  <div class="testi-info">
+                    <h4>${item.nama}</h4>
+                    <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">${item.subtitle || 'Pelanggan Setia'}</div>
+                    <div class="stars">${starsHtml}</div>
+                  </div>
+                </div>
+                <div class="testi-text">"${item.ulasan}"</div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        console.warn('Gagal memuat review pelanggan:', err);
+      }
+    }
+
+    async function submitReview(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitReview');
+      const nama = document.getElementById('revNama').value.trim();
+      const subtitle = document.getElementById('revSubtitle').value.trim();
+      const ulasan = document.getElementById('revUlasan').value.trim();
+
+      if (!nama || !ulasan) {
+        alert('Mohon isi nama dan ulasan Anda!');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('nama', nama);
+      formData.append('subtitle', subtitle || 'Pelanggan Setia');
+      formData.append('rating', selectedReviewRating);
+      formData.append('ulasan', ulasan);
+
+      try {
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Ulasan...';
+        }
+
+        const res = await fetch('api/api_review.php', {
+          method: 'POST',
+          body: formData
+        });
+        const json = await res.json();
+
+        if (json.ok) {
+          closeReviewModal();
+          document.getElementById('reviewForm').reset();
+          setReviewRating(5);
+          loadCustomerReviews();
+
+          if (typeof showNotif === 'function') {
+            showNotif('Ulasan Anda Berhasil Dikirim! Terima kasih.', 'success');
+          } else {
+            alert('Ulasan Anda berhasil dikirim! Terima kasih.');
+          }
+        } else {
+          alert(json.message || 'Gagal mengirim ulasan.');
+        }
+      } catch (err) {
+        console.error('Error submit review:', err);
+        alert('Terjadi kesalahan jaringan saat mengirim ulasan.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Ulasan Saya';
+        }
+      }
+    }
+
+    function initApp() {
+      loadBannerPromo();
+      loadLatestStatus();
+      fetchRecommendations();
+      initHeroCarousel();
+      loadIndexMobilBekas();
+      loadCustomerReviews();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
 </body>
+
 </html>

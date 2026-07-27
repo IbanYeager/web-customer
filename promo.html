@@ -1,101 +1,482 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Promo Spesial Toyota - DP ringan, gratis asuransi, dan penawaran terbaik khusus bulan ini di Tunas Toyota." />
   <title>Tunas Toyota - Promo Spesial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --primary-red: #eb0a1e;
-      --text-dark: #333;
-      --text-muted: #777;
-      --bg-color: #f4f7f6;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { margin: 0; padding: 0; background-color: var(--bg-color); }
-    a { text-decoration: none; color: inherit; }
-
-    .mobile-app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; padding-bottom: 70px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
-    
-    .header-customer { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eee; }
-    .header-customer .brand { font-weight: 900; font-size: 20px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
-    
-    .content { padding: 10px 15px 20px 15px; }
-    .page-title { font-size: 18px; font-weight: 900; color: var(--text-dark); margin: 10px 0 6px; }
-    .page-subtitle { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
-
-    /* List Promo */
-    .promo-list { display: flex; flex-direction: column; gap: 20px; }
-    .promo-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee; }
-    .promo-img { width: 100%; height: 180px; object-fit: cover; background: #111; display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; font-weight: bold; position: relative; }
-    .promo-badge { position: absolute; top: 15px; left: 15px; background: var(--primary-red); color: white; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; }
-    .promo-content { padding: 15px; }
-    .promo-title { font-weight: 900; font-size: 16px; color: var(--text-dark); margin-bottom: 8px; }
-    .promo-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px; }
-    .btn-red { background: var(--primary-red); color: white; width: 100%; padding: 10px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 6px; }
-
-    .bottom-nav { position: fixed; bottom: 0; max-width: 480px; width: 100%; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
-    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 20px; gap: 4px; }
-    .nav-item span { font-size: 10px; font-weight: 600; }
-    .nav-item.active { color: var(--primary-red); }
-  </style>
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <!-- Stylesheet komponen promo (kartu, modal, dropdown) -->
+  <link rel="stylesheet" href="styles/promo.css">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
 </head>
+
 <body>
-  <div class="mobile-app">
+  <div class="mobile-app promo-page">
     <header class="header-customer">
       <div class="brand">
-        <img src="image/download.png" style="height: 35px; width: auto; object-fit: contain;" alt="Toyota">
+        <img src="image/download.png" alt="Tunas Toyota">
       </div>
-      <div style="font-size: 18px; color: var(--text-muted);"><i class="fa-regular fa-bell"></i></div>
+      <div class="header-actions">
+        <button class="btn-share"
+          onclick="sharePage('Promo Toyota Jawa Barat', 'Temukan promo cicilan dan diskon Toyota terbaik di sini!')">
+          <i class="fa-solid fa-share-nodes"></i> Bagikan
+        </button>
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
     </header>
 
     <main class="content">
-      <div class="page-title">Promo Spesial</div>
-      <div class="page-subtitle">Penawaran terbaik khusus untuk Anda bulan ini.</div>
+      <div class="page-title animate-fade-up">Promo Spesial</div>
+      <div class="page-subtitle animate-fade-up delay-1" style="margin-bottom: 16px;">Temukan simulasi kredit dan
+        penawaran terbaik khusus untuk Anda.</div>
 
-      <div class="promo-list">
-        <div class="promo-card">
-          <div class="promo-img" style="background: linear-gradient(135deg, #002c5f, #0056b3);">
-            <span class="promo-badge">Terbatas</span>
-            Year End Sale!
+      <div class="promo-toolbar animate-fade-up delay-2">
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; width: 100%;">
+          <!-- Searchable Dropdown for Unit -->
+          <div class="custom-select-container" id="unitSelectContainer" style="flex:1; min-width:0;">
+            <div class="custom-select-trigger" onclick="toggleUnitDropdown(event)">
+              <span id="selected-unit-label"
+                style="font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Pilih Unit
+                (Semua)</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="custom-select-dropdown" id="unitDropdown">
+              <div class="dropdown-search-wrap" onclick="event.stopPropagation()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="dropdown-search-input" class="dropdown-search-input" placeholder="Cari unit..."
+                  oninput="filterDropdownOptions(this.value)">
+              </div>
+              <div class="dropdown-options-list" id="unit-options-list">
+                <!-- Options populated dynamically -->
+              </div>
+            </div>
           </div>
-          <div class="promo-content">
-            <div class="promo-title">Bawa Pulang Avanza DP 15 Juta!</div>
-            <div class="promo-desc">Promo akhir tahun. Dapatkan kemudahan DP super ringan mulai 15 Juta atau angsuran 3 Jutaan. Berlaku untuk pemesanan bulan ini.</div>
-            <button class="btn-red" onclick="hubungiAI('Klaim Promo DP 15 Juta Avanza')"><i class="fa-brands fa-whatsapp"></i> Klaim Promo Ini</button>
-          </div>
+
+          <!-- Dropdown for Paket -->
+          <select id="filter-paket" class="promo-filter-select"
+            style="max-width: 130px; font-size: 11px; font-weight: 700; border-radius: 12px; border: 1.5px solid var(--border-color); flex-shrink:0;">
+            <option value="">Semua Paket</option>
+          </select>
         </div>
+      </div>
 
-        <div class="promo-card">
-          <div class="promo-img" style="background: linear-gradient(135deg, #111, #333);">
-            <span class="promo-badge">Gratis Asuransi</span>
-            Paket Spektakuler
-          </div>
-          <div class="promo-content">
-            <div class="promo-title">Gratis Asuransi 2 Tahun + Bunga 0%</div>
-            <div class="promo-desc">Khusus pembelian Rush dan Raize. Nikmati bunga 0% hingga 2 tahun dan gratis layanan T-Care (servis berkala).</div>
-            <button class="btn-red" onclick="hubungiAI('Klaim Promo Paket Spektakuler Rush/Raize')"><i class="fa-brands fa-whatsapp"></i> Klaim Promo Ini</button>
-          </div>
+      <div class="promo-section-header animate-fade-up delay-2">
+        <h3 class="section-title">Daftar Harga & Cicilan</h3>
+        <span id="total-data" class="promo-total">- tipe mobil ditemukan</span>
+      </div>
+
+      <div class="promo-scroll animate-fade-up delay-3" id="promo-container">
+        <div class="promo-loading">
+          <i class="fa-solid fa-spinner fa-spin"></i> Memuat data promo...
         </div>
       </div>
     </main>
 
+    <!-- Global FAB -->
+    <a href="#" class="global-fab" onclick="hubungiAI('Halo, saya butuh bantuan mengenai promo'); return false;">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
     <nav class="bottom-nav">
-  <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
-  <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
-  <a href="promo.html" class="nav-item active"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
-  <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
-</nav>
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item active"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
   </div>
 
+  <div id="customPromoModal" class="promo-modal-overlay" onclick="tutupModal()">
+    <div class="modal-center-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h4 class="modal-title" id="modalCarTitle">Detail Penawaran</h4>
+        <button type="button" class="modal-close" onclick="tutupModal()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <img id="modalPromoImg" src="" alt="Foto Promo Mobil" class="modal-promo-img" />
+
+        <div class="promo-modal-skema">
+          <span>Skema Pembiayaan:</span>
+          <strong id="modalSkemaBadge"></strong>
+        </div>
+
+        <div class="promo-modal-simulasi-title">Simulasi Kredit Lengkap:</div>
+        <div id="modalTenorContainer"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="modalDealBtn" class="btn-red"
+          style="width: 100%; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Pilih Tenor Terlebih Dahulu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/specs.js"></script>
+
   <script>
-    const NOMOR_WA_AI = "6281234567890"; // GANTI DENGAN NOMOR WA ANDA
-    function hubungiAI(topik) {
-      const pesan = `Halo, saya lihat ada *${topik}* di Showroom Digital Anda. Boleh minta perhitungan lengkapnya?`;
-      const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(pesan)}`;
-      window.open(url, '_blank');
+
+
+    let allPromoData = [];
+    let selectedUnit = "";
+    window.promoStoreData = {};
+
+    document.addEventListener("DOMContentLoaded", () => {
+      fetchPromoData();
+      document.getElementById('filter-paket').addEventListener('change', applyFilter);
+
+      document.addEventListener('click', function (e) {
+        const container = document.getElementById('unitSelectContainer');
+        if (container && !container.contains(e.target)) {
+          closeUnitDropdown();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('customPromoModal');
+          if (modal && modal.classList.contains('show-modal')) tutupModal();
+        }
+      });
+    });
+
+    async function fetchPromoData() {
+      try {
+        const response = await fetch('api/api_promo.php');
+        const json = await response.json();
+        if (json.error || !json.ok) throw new Error(json.error || "Gagal load promo");
+
+        allPromoData = json.data;
+        populateUnitDropdown(allPromoData);
+        populateFilter(allPromoData);
+        renderPromo(allPromoData);
+      } catch (error) {
+        document.getElementById('promo-container').innerHTML = `
+          <div class="promo-empty"><p>Gagal memuat data dari database.</p></div>`;
+      }
+    }
+
+    function populateFilter(data) {
+      const selectPaket = document.getElementById('filter-paket');
+      const packages = [...new Set(data.map(item => item.nama_paket))];
+      packages.sort().forEach(paket => {
+        const option = document.createElement('option');
+        option.value = paket; option.textContent = paket;
+        selectPaket.appendChild(option);
+      });
+    }
+
+
+    function getPromoImage(tipeMobil) {
+      const baseModel = (tipeMobil || '').split(' ')[0] || 'avanza';
+      let imgName = 'avanza.webp';
+      if (typeof getUnitImage === 'function') {
+        imgName = getUnitImage(baseModel);
+      }
+      return `image/mobil/${imgName}`;
+    }
+
+    function renderPromo(data) {
+      const container = document.getElementById('promo-container');
+      window.promoStoreData = {};
+
+      if (data.length === 0) {
+        container.innerHTML = `<div class="promo-empty"><i class="fa-solid fa-box-open"></i> Data tidak ditemukan.</div>`;
+        document.getElementById('total-data').innerText = `0 mobil ditemukan`;
+        return;
+      }
+
+      const groupedByTipeMobil = {};
+      data.forEach(item => {
+        if (!groupedByTipeMobil[item.tipe_mobil]) groupedByTipeMobil[item.tipe_mobil] = {};
+        const paketKey = item.nama_paket + "_" + item.skema_bayar;
+        if (!groupedByTipeMobil[item.tipe_mobil][paketKey]) {
+          groupedByTipeMobil[item.tipe_mobil][paketKey] = {
+            paket: item.nama_paket,
+            skema: item.skema_bayar,
+            otr: item.otr,
+            foto: item.foto || getPromoImage(item.tipe_mobil),
+            cicilan_list: []
+          };
+        }
+        groupedByTipeMobil[item.tipe_mobil][paketKey].cicilan_list.push(item);
+      });
+
+      let html = '';
+      let totalCarsFound = 0;
+      let storeCounter = 0;
+      const sortedTipeMobil = Object.keys(groupedByTipeMobil).sort();
+
+      sortedTipeMobil.forEach(tipeMobil => {
+        const paketList = groupedByTipeMobil[tipeMobil];
+        totalCarsFound++;
+
+        html += `
+          <div class="car-section">
+            <div class="car-title-header">
+              <i class="fa-solid fa-car-side" style="color:var(--primary-red); margin-right:8px;"></i> ${tipeMobil}
+            </div>
+            <div class="promo-paket-grid">
+        `;
+
+        for (const paketKey in paketList) {
+          const carData = paketList[paketKey];
+          carData.cicilan_list.sort((a, b) => a.tenor - b.tenor);
+
+          const previewItem = carData.cicilan_list[carData.cicilan_list.length - 1];
+          const previewAngsuran = previewItem.angsuran || previewItem.angsuran_per_bulan || 0;
+
+          const dataKey = 'promo_' + storeCounter++;
+          window.promoStoreData[dataKey] = {
+            mobil: tipeMobil,
+            detail: carData
+          };
+
+          html += `
+          <div class="promo-card">
+            <div class="promo-card-head">
+              <div style="flex:1; line-height:1.4;"><i class="fa-solid fa-tag" style="margin-right:4px;"></i> ${carData.paket}</div>
+              <span class="skema-chip">${carData.skema}</span>
+            </div>
+
+            <div class="main-tenor-preview">
+              <div class="main-tenor-title">Mulai Dari</div>
+              <div class="main-tenor-price">${formatRupiah(previewAngsuran)} <span style="font-size:11px; font-weight:normal; color:var(--text-muted);">/bln</span></div>
+            </div>
+
+            <button type="button" class="btn-detail-promo" onclick="bukaModal('${dataKey}')">
+              Lihat Detail Promo <i class="fa-solid fa-chevron-right" style="font-size:10px; margin-left:6px;"></i>
+            </button>
+          </div>
+          `;
+        }
+        html += `</div></div>`;
+      });
+
+      document.getElementById('total-data').innerText = `${totalCarsFound} tipe mobil ditemukan`;
+      container.innerHTML = html;
+    }
+
+    let selectedTenorObj = null;
+
+    window.selectTenor = function (index, tenor, angsuran, tdp) {
+      const cards = document.querySelectorAll('.modal-tenor-card');
+      cards.forEach(card => card.classList.remove('selected'));
+
+      const clickedCard = document.getElementById(`tenor-card-${index}`);
+      if (clickedCard) clickedCard.classList.add('selected');
+
+      selectedTenorObj = { tenor, angsuran, tdp };
+
+      const dealBtn = document.getElementById('modalDealBtn');
+      if (dealBtn) {
+        dealBtn.disabled = false;
+        dealBtn.style.opacity = '1';
+        dealBtn.style.cursor = 'pointer';
+        dealBtn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Tanya via WhatsApp (${tenor} Bulan)`;
+      }
+    };
+
+    function bukaModal(dataKey) {
+      const pData = window.promoStoreData[dataKey];
+      if (!pData) return;
+
+      const tipeMobil = pData.mobil;
+      const carData = pData.detail;
+
+      document.getElementById('modalCarTitle').innerText = `${tipeMobil} - ${carData.paket}`;
+      document.getElementById('modalSkemaBadge').innerText = carData.skema;
+
+      const srcFoto = carData.foto && !carData.foto.includes('promo-default') ? carData.foto : getPromoImage(tipeMobil);
+      document.getElementById('modalPromoImg').src = srcFoto;
+      // Also add an onerror fallback to prevent broken images if the file doesn't exist
+      document.getElementById('modalPromoImg').onerror = function () {
+        this.onerror = null;
+        this.src = 'image/mobil/avanza.webp';
+      };
+
+      selectedTenorObj = null;
+      const dealBtn = document.getElementById('modalDealBtn');
+      if (dealBtn) {
+        dealBtn.disabled = true;
+        dealBtn.style.opacity = '0.5';
+        dealBtn.style.cursor = 'not-allowed';
+        dealBtn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Pilih Tenor Terlebih Dahulu`;
+      }
+
+      let tenorHtml = '';
+      carData.cicilan_list.forEach((item, index) => {
+        const angsuran = item.angsuran || item.angsuran_per_bulan || 0;
+        const tdp = item.tdp || item.tbp || item.otf || 0;
+
+        tenorHtml += `
+          <div class="modal-tenor-card" id="tenor-card-${index}" onclick="selectTenor(${index}, ${item.tenor}, ${angsuran}, ${tdp})">
+            <div class="modal-tenor-row">
+              <span class="t-bulan"><i class="fa-regular fa-calendar-days"></i> ${item.tenor} Bulan</span>
+              <span class="t-cicilan">${formatRupiah(angsuran)} <span style="font-size:10px; font-weight:normal; color:var(--text-muted);">/bln</span></span>
+            </div>
+            <div class="modal-grid-info">
+              <div>
+                <span>TDP (Uang Muka)</span>
+                <strong>${formatRupiah(tdp)}</strong>
+              </div>
+        `;
+        if (item.jhj) {
+          tenorHtml += `
+              <div>
+                <span>Jaminan Jual</span>
+                <strong>${formatRupiah(item.jhj)}</strong>
+              </div>`;
+        }
+        if (item.angsuran_terakhir) {
+          tenorHtml += `
+              <div style="grid-column: span 2; margin-top:2px;">
+                <span>Angsuran Terakhir</span>
+                <strong>${formatRupiah(item.angsuran_terakhir)}</strong>
+              </div>`;
+        }
+        tenorHtml += `</div></div>`;
+      });
+      document.getElementById('modalTenorContainer').innerHTML = tenorHtml;
+
+      document.getElementById('modalDealBtn').onclick = function (e) {
+        e.stopPropagation();
+        if (!selectedTenorObj) {
+          alert('Silakan pilih tenor terlebih dahulu!');
+          return;
+        }
+
+        const pesan = `Halo, saya tertarik dengan promo *${carData.paket}* untuk mobil *${tipeMobil}*.\nSkema: ${carData.skema}\nTenor: ${selectedTenorObj.tenor} Bulan\nTDP: ${formatRupiah(selectedTenorObj.tdp)}\nCicilan: ${formatRupiah(selectedTenorObj.angsuran)}/bln\nMohon info lebih lanjut.`;
+        const url = `https://wa.me/${NOMOR_WA_AI}?text=${encodeURIComponent(pesan)}`;
+        window.open(url, '_blank');
+      };
+
+      document.getElementById('customPromoModal').classList.add('show-modal');
+    }
+
+    function tutupModal() {
+      document.getElementById('customPromoModal').classList.remove('show-modal');
+    }
+
+    function applyFilter() {
+      const filterPaket = document.getElementById('filter-paket').value;
+      const filtered = allPromoData.filter(item => {
+        const matchUnit = selectedUnit === "" || item.tipe_mobil.toLowerCase().includes(selectedUnit.toLowerCase());
+        const matchPaket = filterPaket === "" || item.nama_paket === filterPaket;
+        return matchUnit && matchPaket;
+      });
+      renderPromo(filtered);
+    }
+
+    function toggleUnitDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('unitSelectContainer').classList.toggle('open');
+      if (document.getElementById('unitSelectContainer').classList.contains('open')) {
+        document.getElementById('dropdown-search-input').value = "";
+        filterDropdownOptions("");
+        document.getElementById('dropdown-search-input').focus();
+      }
+    }
+
+    function closeUnitDropdown() {
+      document.getElementById('unitSelectContainer').classList.remove('open');
+    }
+
+    function populateUnitDropdown(data) {
+      const listEl = document.getElementById('unit-options-list');
+      const fullNames = [...new Set(data.map(item => item.tipe_mobil))].sort();
+      const baseNames = [...new Set(data.map(item => item.tipe_mobil.split(' ')[0]))].sort();
+
+      let html = `
+        <div class="dropdown-option active" data-val="" onclick="selectUnit(this, '')">
+          <i class="fa-solid fa-car"></i> Semua Unit
+        </div>
+      `;
+
+      baseNames.forEach(base => {
+        html += `
+          <div class="dropdown-option" style="background:var(--bg-surface); font-weight:700; color:var(--primary-blue);" data-val="${base}" onclick="selectUnit(this, '${base}')">
+            <i class="fa-solid fa-layer-group"></i> ${base} (Semua)
+          </div>
+        `;
+      });
+
+      if (baseNames.length > 0) html += `<div style="height: 1px; background: var(--border-light); margin: 4px 0;"></div>`;
+
+      fullNames.forEach(fullName => {
+        html += `
+          <div class="dropdown-option" data-val="${fullName}" onclick="selectUnit(this, '${fullName}')">
+            <i class="fa-solid fa-car-side"></i> ${fullName}
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    function updatePaketFilterOptions() {
+      const selectPaket = document.getElementById('filter-paket');
+      const currentSelectedPaket = selectPaket.value;
+
+      const matchingItems = allPromoData.filter(item => {
+        return selectedUnit === "" || item.tipe_mobil.toLowerCase().includes(selectedUnit.toLowerCase());
+      });
+
+      const availablePackages = [...new Set(matchingItems.map(item => item.nama_paket))].sort();
+
+      selectPaket.innerHTML = '<option value="">Semua Paket</option>';
+      availablePackages.forEach(paket => {
+        const option = document.createElement('option');
+        option.value = paket;
+        option.textContent = paket;
+        if (paket === currentSelectedPaket) option.selected = true;
+        selectPaket.appendChild(option);
+      });
+
+      if (currentSelectedPaket && !availablePackages.includes(currentSelectedPaket)) {
+        selectPaket.value = "";
+      }
+    }
+
+    function selectUnit(el, val) {
+      selectedUnit = val;
+      const label = val ? el.textContent.trim() : "Pilih Unit (Semua)";
+      document.getElementById('selected-unit-label').textContent = label;
+      document.querySelectorAll('.dropdown-option').forEach(opt => opt.classList.remove('active'));
+      el.classList.add('active');
+      closeUnitDropdown();
+      updatePaketFilterOptions();
+      applyFilter();
+    }
+
+    function filterDropdownOptions(query) {
+      const q = query.toLowerCase().trim();
+      const options = document.querySelectorAll('.dropdown-option');
+      options.forEach(opt => {
+        const text = opt.textContent.toLowerCase();
+        opt.style.display = text.includes(q) ? 'flex' : 'none';
+      });
     }
   </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
 </body>
+
 </html>

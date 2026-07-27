@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mobil Bekas Berkualitas - Temukan mobil bekas pilihan dengan harga terbaik." />
+  <title>Tunas Toyota - Mobil Bekas Pilihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+  </head>
+
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <a href="index.html" class="header-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <div class="header-title">Mobil Bekas</div>
+      <div class="header-actions">
+        <button class="btn-share" onclick="sharePage('Mobil Bekas Tunas Toyota', 'Cari mobil bekas berkualitas dan tersertifikasi di sini!')">
+          <i class="fa-solid fa-share-nodes"></i> Bagikan
+        </button>
+        <div class="bell-icon"><i class="fa-regular fa-bell"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-title animate-fade-up">Mobil Bekas Pilihan</div>
+      <div class="page-subtitle animate-fade-up delay-1" style="margin-bottom: 16px;">
+        Tersertifikasi, berkualitas, dan siap jalan.
+      </div>
+
+      <!-- Quick Feature Links -->
+      <div class="animate-fade-up delay-2" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:16px;">
+        <a href="mobil.html" class="btn-outline" style="white-space:nowrap; padding:8px 14px; font-size:12px;"><i class="fa-solid fa-car"></i> Katalog Mobil Baru</a>
+        <a href="tradein.html" class="btn-outline" style="white-space:nowrap; padding:8px 14px; font-size:12px;"><i class="fa-solid fa-arrow-right-arrow-left"></i> Tukar Tambah</a>
+        <a href="kalkulator.html" class="btn-outline" style="white-space:nowrap; padding:8px 14px; font-size:12px;"><i class="fa-solid fa-calculator"></i> Simulasi Kredit</a>
+      </div>
+
+      <!-- OLX Style Listings -->
+      <div class="olx-grid animate-fade-up delay-3" id="olxGridContainer">
+      </div>
+    </main>
+
+    <!-- Global FAB -->
+    <a href="#" class="global-fab" onclick="hubungiAI('Halo, saya butuh informasi tentang mobil bekas'); return false;">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item active"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="olx-modal">
+    <div class="olx-modal-content">
+      <button class="olx-modal-close" onclick="closeDetailModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div style="position: relative;">
+          <div class="olx-gallery" id="modalGallery"></div>
+          <div style="position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.6); color:#fff; font-size:11px; padding:4px 10px; border-radius:12px; backdrop-filter:blur(4px); font-weight:600; pointer-events:none;">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> Klik foto untuk perbesar
+          </div>
+          <div id="modalGalleryBadge" style="position:absolute; bottom:12px; right:12px; background:rgba(0,0,0,0.6); color:#fff; font-size:11px; padding:4px 10px; border-radius:12px; backdrop-filter:blur(4px); font-weight:600; pointer-events:none;">
+            <i class="fa-regular fa-images"></i> 1 / 1
+          </div>
+      </div>
+      <div class="olx-modal-body">
+        <div id="modalPrice" class="olx-price" style="font-size:24px;"></div>
+        <div id="modalTitle" class="olx-title" style="font-size:18px;"></div>
+        <div id="modalSpecs" class="olx-specs" style="font-size:13px; margin: 16px 0;"></div>
+        <div id="modalLocation" class="olx-location" style="font-size:13px; margin-bottom: 20px; border-top:none; padding-top:0;"></div>
+        <button id="modalWaBtn" class="btn-red" style="width:100%; font-size:15px; padding: 14px;"><i class="fa-brands fa-whatsapp"></i> Hubungi Penjual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="photo-lightbox-modal">
+    <button class="photo-lightbox-close" onclick="closePhotoLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <button class="photo-lightbox-nav photo-lightbox-prev" onclick="navigatePhotoLightbox(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="photo-lightbox-content">
+      <img id="lightboxImg" class="photo-lightbox-img" src="" alt="Preview Foto Fullscreen" onerror="this.src='image/mobil/avanza.webp'">
+    </div>
+    <button class="photo-lightbox-nav photo-lightbox-next" onclick="navigatePhotoLightbox(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    <div id="lightboxCounter" class="photo-lightbox-counter">1 / 1</div>
+  </div>
+
+  <script>
+
+    function hubungiWA(noWA, topik) {
+        if (!noWA || noWA.trim() === '') {
+            noWA = '081234567890';
+        }
+        let phone = noWA.toString().replace(/[^0-9]/g, '');
+        if (phone.startsWith('0')) {
+            phone = '62' + phone.substring(1);
+        }
+        const pesan = `Halo, saya melihat informasi mobil bekas *${topik}* dari website Tunas Toyota. Bisakah saya mendapatkan detail kelengkapan surat dan kondisinya?`;
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`;
+        window.open(url, '_blank');
+    }
+
+    let allListings = [];
+    let currentModalPhotos = [];
+    let lightboxPhotos = [];
+    let lightboxCurrentIndex = 0;
+
+    function openPhotoLightbox(photos, startIndex = 0) {
+        if (!photos || photos.length === 0) return;
+        lightboxPhotos = photos;
+        lightboxCurrentIndex = startIndex;
+        updateLightboxView();
+        document.getElementById('photoLightboxModal').style.display = 'flex';
+    }
+
+    function updateLightboxView() {
+        if (lightboxCurrentIndex < 0) lightboxCurrentIndex = lightboxPhotos.length - 1;
+        if (lightboxCurrentIndex >= lightboxPhotos.length) lightboxCurrentIndex = 0;
+
+        const imgEl = document.getElementById('lightboxImg');
+        const counterEl = document.getElementById('lightboxCounter');
+        
+        imgEl.src = lightboxPhotos[lightboxCurrentIndex];
+        counterEl.textContent = `${lightboxCurrentIndex + 1} / ${lightboxPhotos.length}`;
+    }
+
+    function navigatePhotoLightbox(dir) {
+        lightboxCurrentIndex += dir;
+        updateLightboxView();
+    }
+
+    function closePhotoLightbox() {
+        document.getElementById('photoLightboxModal').style.display = 'none';
+    }
+
+    let formatRupiahLocal = function(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka || 0);
+    };
+
+    function openDetailModal(index) {
+        const item = allListings[index];
+        if (!item) return;
+
+        document.getElementById('modalPrice').textContent = formatRupiahLocal(item.price);
+        document.getElementById('modalTitle').textContent = item.name + (item.year ? ' (' + item.year + ')' : '');
+        
+        let specHtml = `
+            <span><i class="fa-solid fa-calendar"></i> ${item.year || '-'}</span>
+            <span><i class="fa-solid fa-road"></i> ${item.mileage || '20.000'} km</span>
+            <span><i class="fa-solid fa-gear"></i> ${item.transmisi || 'Manual'}</span>
+        `;
+        if (item.color) {
+            specHtml += ` <span><i class="fa-solid fa-palette"></i> ${item.color}</span>`;
+        }
+        document.getElementById('modalSpecs').innerHTML = specHtml;
+
+        let locHtml = `<span><i class="fa-solid fa-location-dot"></i> ${item.location || 'Indonesia'}</span>`;
+        if (item.desc) {
+            locHtml += `<div style="margin-top:10px; font-size:13px; color:var(--text-muted); background:var(--bg-card); padding:10px 12px; border-radius:8px;"><strong>Deskripsi:</strong><br>${item.desc}</div>`;
+        }
+        document.getElementById('modalLocation').innerHTML = locHtml;
+
+        const gallery = document.getElementById('modalGallery');
+        const badge = document.getElementById('modalGalleryBadge');
+        gallery.innerHTML = '';
+        let photos = item.photos || [];
+        if (typeof photos === 'string') {
+            try { photos = JSON.parse(photos); } catch(e) { photos = [photos]; }
+        }
+        
+        let validPhotos = [];
+        if (photos && photos.length > 0) {
+            photos.forEach(p => {
+                let imgUrl = p;
+                if (!p.startsWith('http') && !p.startsWith('data:') && !p.startsWith('/')) {
+                    imgUrl = p;
+                }
+                validPhotos.push(imgUrl);
+            });
+        } else {
+            validPhotos = ['image/mobil/avanza.webp'];
+        }
+        currentModalPhotos = validPhotos;
+
+        let totalPhotos = validPhotos.length;
+        validPhotos.forEach((pUrl, pIdx) => {
+            gallery.innerHTML += `<img src="${pUrl}" alt="Foto Mobil" onclick="openPhotoLightbox(currentModalPhotos, ${pIdx})" title="Klik untuk perbesar" onerror="this.src='image/mobil/avanza.webp'">`;
+        });
+
+        badge.innerHTML = `<i class="fa-regular fa-images"></i> 1 / ${totalPhotos}`;
+        gallery.onscroll = () => {
+            const idx = Math.round(gallery.scrollLeft / gallery.clientWidth) + 1;
+            badge.innerHTML = `<i class="fa-regular fa-images"></i> ${idx} / ${totalPhotos}`;
+        };
+
+        const btn = document.getElementById('modalWaBtn');
+        const sellerWa = item.wa || item.no_hp || '081234567890';
+        btn.onclick = () => hubungiWA(sellerWa, item.name + ' ' + (item.year || ''));
+
+        document.getElementById('detailModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+        document.getElementById('detailModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function renderListings(items) {
+        const grid = document.getElementById('olxGridContainer');
+        if (!grid) return;
+
+        grid.innerHTML = '';
+
+        if (!items || items.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fa-solid fa-car-rear"></i>
+                    <p style="font-weight:700; color:var(--text-dark); margin-bottom:4px;">Belum ada mobil bekas terdaftar.</p>
+                    <p style="font-size:12px;">Unggah mobil Anda melalui fitur <a href="tradein.html" style="color:var(--primary-red); font-weight:700;">Tukar Tambah</a>.</p>
+                </div>
+            `;
+            return;
+        }
+
+        items.forEach((item, index) => {
+            let photos = item.photos || [];
+            if (typeof photos === 'string') {
+                try { photos = JSON.parse(photos); } catch(e) { photos = [photos]; }
+            }
+            const fotoUtama = (photos && photos.length > 0 && photos[0]) ? photos[0] : 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800';
+            const sellerWa = item.wa || item.no_hp || '081234567890';
+
+            const card = document.createElement('div');
+            card.className = 'olx-card';
+            card.innerHTML = `
+                <div><img src="${fotoUtama}" alt="Mobil Bekas" class="olx-card-img" onclick="openDetailModal(${index})" style="cursor:pointer;" onerror="this.src='https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800'"></div>
+                <div class="olx-card-body" onclick="openDetailModal(${index})" style="cursor:pointer;">
+                    <span class="olx-badge"><i class="fa-solid fa-user-check"></i> Tersertifikasi</span>
+                    <div class="olx-price">${formatRupiahLocal(item.price)}</div>
+                    <div class="olx-title">${item.name}</div>
+                    <div class="olx-specs">
+                        <span><i class="fa-solid fa-calendar"></i> ${item.year || '-'}</span>
+                        <span><i class="fa-solid fa-road"></i> ${item.mileage || '20.000'} km</span>
+                        <span><i class="fa-solid fa-gear"></i> ${item.transmisi || 'Manual'}</span>
+                    </div>
+                    <div class="olx-location">
+                        <span><i class="fa-solid fa-location-dot"></i> ${item.location || 'Indonesia'}</span>
+                        <span>Tunas Toyota</span>
+                    </div>
+                    <button class="btn-red" style="width:100%; margin-top:8px; font-size:12px; padding:8px 6px;" onclick="event.stopPropagation(); hubungiWA('${sellerWa}', '${item.name} ${item.year || ''}')"><i class="fa-brands fa-whatsapp"></i> Tanya Penjual</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    async function loadMobilBekasFromDatabase() {
+        const grid = document.getElementById('olxGridContainer');
+        if (grid) {
+            grid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 16px;">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 28px; color: var(--primary-red); margin-bottom: 12px;"></i>
+                    <p style="font-size: 14px; color: var(--text-muted);">Memuat data mobil bekas dari database...</p>
+                </div>
+            `;
+        }
+
+        try {
+            const res = await fetch('api/api_olx.php');
+            const result = await res.json();
+            
+            if (result.ok && Array.isArray(result.data) && result.data.length > 0) {
+                allListings = result.data;
+            } else {
+                // Fallback to localStorage if database empty
+                allListings = JSON.parse(localStorage.getItem('olx_listings')) || [];
+            }
+        } catch (err) {
+            console.warn('API error, loading from localStorage fallback:', err);
+            allListings = JSON.parse(localStorage.getItem('olx_listings')) || [];
+        }
+
+        renderListings(allListings);
+
+        // Auto open modal jika ada parameter URL ?id=
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetId = urlParams.get('id');
+        if (targetId) {
+            const targetIdx = allListings.findIndex(x => x.id == targetId);
+            if (targetIdx !== -1) {
+                setTimeout(() => openDetailModal(targetIdx), 200);
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadMobilBekasFromDatabase();
+
+        // Search Filter
+        const searchInput = document.querySelector('.search-bar input');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const keyword = e.target.value.toLowerCase().trim();
+                if (!keyword) {
+                    renderListings(allListings);
+                    return;
+                }
+                const filtered = allListings.filter(item => {
+                    return (item.name && item.name.toLowerCase().includes(keyword)) ||
+                           (item.location && item.location.toLowerCase().includes(keyword)) ||
+                           (item.year && item.year.toString().includes(keyword)) ||
+                           (item.type && item.type.toLowerCase().includes(keyword));
+                });
+                renderListings(filtered);
+            });
+        }
+
+        // Keyboard Navigation untuk Lightbox & Modal
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('photoLightboxModal');
+            if (lightbox && lightbox.style.display === 'flex') {
+                if (e.key === 'Escape') closePhotoLightbox();
+                if (e.key === 'ArrowLeft') navigatePhotoLightbox(-1);
+                if (e.key === 'ArrowRight') navigatePhotoLightbox(1);
+            } else {
+                if (e.key === 'Escape') closeDetailModal();
+            }
+        });
+    });
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Booking Service Toyota - Jadwalkan servis berkala atau perbaikan mobil Toyota Anda dengan mudah." />
+  <title>Tunas Toyota - Booking Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+</head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <a href="index.html" class="header-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <div class="header-title">Booking Service</div>
+      <div class="header-actions">
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+        <div class="page-title animate-fade-up">Formulir Booking</div>
+        <p class="page-subtitle animate-fade-up delay-1">Jadwalkan servis berkala atau perbaikan untuk mobil Toyota Anda dengan mudah.</p>
+
+        <form id="bookingForm" class="card animate-fade-up delay-2">
+            <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" id="svcName" class="search-input" placeholder="Masukkan nama Anda" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Tipe Mobil</label>
+                <select id="svcCar" class="search-input" required>
+                    <option value="" disabled selected>Pilih Model Toyota Anda</option>
+                    <option value="Agya">Agya</option>
+                    <option value="Calya">Calya</option>
+                    <option value="Avanza">Avanza</option>
+                    <option value="Veloz">Veloz</option>
+                    <option value="Rush">Rush</option>
+                    <option value="Innova Zenix">Innova Zenix</option>
+                    <option value="Fortuner">Fortuner</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Plat Nomor</label>
+                <input type="text" id="svcPlate" class="search-input" placeholder="D 1234 ABC" required style="text-transform:uppercase;">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Jenis Servis</label>
+                <select id="svcType" class="search-input" required>
+                    <option value="Servis Berkala">Servis Berkala</option>
+                    <option value="Ganti Oli">Ganti Oli</option>
+                    <option value="Pengecekan Umum">Pengecekan Umum</option>
+                    <option value="Perbaikan Body & Cat">Perbaikan Body & Cat</option>
+                </select>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 24px;">
+                <div>
+                    <label class="form-label">Tanggal</label>
+                    <input type="date" id="svcDate" class="search-input" required>
+                </div>
+                <div>
+                    <label class="form-label">Jam</label>
+                    <input type="time" id="svcTime" class="search-input" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-red" style="width:100%; justify-content:center; padding:14px;">
+                <i class="fa-brands fa-whatsapp"></i> Booking via WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('svcName').value;
+        const car = document.getElementById('svcCar').value;
+        const plate = document.getElementById('svcPlate').value;
+        const type = document.getElementById('svcType').value;
+        const date = document.getElementById('svcDate').value;
+        const time = document.getElementById('svcTime').value;
+
+
+        let pesan = `Halo Tunas Toyota Kiaracondong, saya ingin melakukan Booking Service dengan detail berikut:%0A%0A`;
+        pesan += `*Nama:* ${name}%0A`;
+        pesan += `*Mobil:* ${car}%0A`;
+        pesan += `*Plat Nomor:* ${plate}%0A`;
+        pesan += `*Jenis Servis:* ${type}%0A`;
+        pesan += `*Jadwal:* ${date} jam ${time}%0A%0A`;
+        pesan += `Mohon konfirmasinya, terima kasih.`;
+
+        const url = `https://wa.me/${NOMOR_WA_AI}?text=${pesan}`;
+        window.open(url, '_blank');
+    });
+
+    // Set minimum date to today
+    const dateInput = document.getElementById('svcDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+</html>

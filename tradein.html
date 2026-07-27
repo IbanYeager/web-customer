@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trade-In Estimator Toyota - Tukar mobil lama Anda dengan Toyota baru. Estimasi harga langsung." />
+  <title>Tunas Toyota - Trade-In Estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+  </head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <a href="index.html" class="header-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <div class="header-title">Trade-In Estimator</div>
+      <div class="header-actions">
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+        <div class="page-title animate-fade-up">Tukar Tambah Kendaraan</div>
+        <p class="page-subtitle animate-fade-up delay-1">Tukar mobil lama Anda dengan Toyota baru. Dapatkan estimasi selisih harganya sekarang.</p>
+
+        <!-- Step 1: Mobil Lama -->
+        <div class="card animate-fade-up delay-2" style="margin-bottom: 16px;">
+            <div class="card-header-line">
+                <i class="fa-solid fa-car-side"></i> 1. Data Mobil Lama
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nama / Model Kendaraan <span class="required">*</span></label>
+                <input type="text" id="oldCarName" class="search-input-field" placeholder="Contoh: Toyota Avanza 1.5 G 2022">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Jenis / Type Mobil <span class="required">*</span></label>
+                <select id="oldCarType" class="search-input-field">
+                    <option value="" disabled selected>Pilih kategori...</option>
+                    <option value="MPV">MPV (Avanza / Calya)</option>
+                    <option value="SUV">SUV (HR-V / Raize / Rush)</option>
+                    <option value="LSUV">Low SUV (Raize / Yaris Cross)</option>
+                    <option value="Sedan">Sedan (Civic / Accord)</option>
+                    <option value="LowMPV">Low MPV (Xenia / Sigra)</option>
+                    <option value="Hatchback">Hatchback (Jazz / Yaris)</option>
+                    <option value="Commercial">LWB / Commercial</option>
+                </select>
+            </div>
+
+            <div class="form-row form-group">
+                <div>
+                    <label class="form-label">Tahun <span class="required">*</span></label>
+                    <input type="number" id="oldCarYear" class="search-input-field" placeholder="2018">
+                </div>
+                <div>
+                    <label class="form-label">Warna <span class="required">*</span></label>
+                    <input type="text" id="oldCarColor" class="search-input-field" placeholder="Contoh: Putih">
+                </div>
+            </div>
+
+            <div class="form-row form-group">
+                <div>
+                    <label class="form-label">Jarak Tempuh (km) <span class="required">*</span></label>
+                    <input type="number" id="oldCarMileage" class="search-input-field" placeholder="Contoh: 35000">
+                </div>
+                <div>
+                    <label class="form-label">Transmisi <span class="required">*</span></label>
+                    <select id="oldCarTrans" class="search-input-field">
+                        <option value="Matic">Matic</option>
+                        <option value="Manual">Manual</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Ekspektasi Harga Jual (Rp) <span class="required">*</span></label>
+                <input type="text" id="oldCarPrice" class="search-input-field" placeholder="Contoh: 120.000.000" oninput="formatRupiahInput(this)">
+                <div class="form-hint">*Harga riil akan ditentukan setelah inspeksi fisik.</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Lokasi Kecamatan <span class="required">*</span></label>
+                <select id="oldCarLocation" class="search-input-field">
+                    <option value="" disabled selected>Pilih kecamatan...</option>
+                    <option value="Coblong">Coblong</option>
+                    <option value="Antapani">Antapani</option>
+                    <option value="Bojongloa Kaler">Bojongloa Kaler</option>
+                    <option value="Lengkong">Lengkong</option>
+                    <option value="Kiara Condong">Kiara Condong</option>
+                    <option value="Bandung Wetan">Bandung Wetan</option>
+                    <option value="Sumur Bandung">Sumur Bandung</option>
+                    <option value="Cicendo">Cicendo</option>
+                    <option value="Andir">Andir</option>
+                    <option value="Regol">Regol</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Deskripsi Kondisi <span class="required">*</span></label>
+                <textarea id="oldCarDesc" class="search-input-field" rows="3" placeholder="Tulis kondisi kendaraan: tahun pakai, kilometer, kelengkapan dokumen..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nomor WhatsApp Aktif <span class="required">*</span></label>
+                <input type="tel" id="oldCarWA" class="search-input-field" placeholder="Contoh: 628123456789">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 8px;">
+                <label class="form-label">Foto Mobil (Min. 5 Foto) <span class="required">*</span></label>
+                <input type="file" id="oldCarPhotos" class="search-input-field" multiple accept="image/*" onchange="previewPhotos()">
+                <div class="form-hint">Pilih setidaknya 5 foto (Depan, Belakang, Kanan, Kiri, Interior).</div>
+                <div id="photoPreviewContainer" class="photo-preview-strip"></div>
+            </div>
+
+            <div style="margin-top: 16px;">
+                <button class="btn-dark" onclick="unggahKeOLX()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Unggah ke Daftar Mobil Bekas (OLX)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <script>
+    let carsDataList = [];
+
+    const formatRupiah = (angka) => {
+        if (!angka || angka <= 0) return 'Rp 0';
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency', currency: 'IDR', minimumFractionDigits: 0
+        }).format(angka);
+    };
+
+    function formatRupiahInput(input) {
+        let value = input.value.replace(/[^,\d]/g, '').toString();
+        let split = value.split(',');
+        let sisa = split[0].length % 3;
+        let rupiah = split[0].substr(0, sisa);
+        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            let separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+
+        rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
+        input.value = rupiah;
+    }
+
+    /* ── LOGIC UPLOAD OLX ── */
+    let uploadedPhotosBase64 = [];
+
+    function previewPhotos() {
+        const input = document.getElementById('oldCarPhotos');
+        const container = document.getElementById('photoPreviewContainer');
+        container.innerHTML = '';
+        uploadedPhotosBase64 = [];
+
+        if (input.files.length > 0) {
+            if (input.files.length < 5) {
+                alert('Peringatan: Anda baru memilih ' + input.files.length + ' foto. Minimal 5 foto dibutuhkan.');
+            }
+            Array.from(input.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhotosBase64.push(e.target.result);
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    container.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    }
+
+    function unggahKeOLX() {
+        const name = document.getElementById('oldCarName').value.trim();
+        const type = document.getElementById('oldCarType').value;
+        const color = document.getElementById('oldCarColor').value.trim();
+        const year = document.getElementById('oldCarYear').value.trim();
+        const trans = document.getElementById('oldCarTrans').value.trim();
+        const mileage = document.getElementById('oldCarMileage').value.trim();
+        const loc = document.getElementById('oldCarLocation').value;
+        const desc = document.getElementById('oldCarDesc').value.trim();
+        const wa = document.getElementById('oldCarWA').value.trim();
+        const priceStr = document.getElementById('oldCarPrice').value;
+        const price = parseInt(priceStr.replace(/[^0-9]/g, ''));
+
+        if (!name || !type || !year || !color || !trans || !mileage || !loc || !desc || !wa || !price) {
+            alert('Harap lengkapi semua data mobil lama dan nomor WA Anda!');
+            return;
+        }
+
+        if (uploadedPhotosBase64.length < 5) {
+            alert('Harap unggah minimal 5 foto mobil Anda!');
+            return;
+        }
+
+        const newListing = {
+            id: Date.now(),
+            name: name,
+            type: type,
+            color: color,
+            year: year,
+            transmisi: trans,
+            mileage: mileage,
+            location: loc,
+            desc: desc,
+            wa: wa,
+            price: price,
+            photos: uploadedPhotosBase64,
+            timestamp: new Date().toISOString()
+        };
+
+        // Simpan ke localStorage sebagai cadangan
+        let existing = JSON.parse(localStorage.getItem('olx_listings')) || [];
+        existing.unshift(newListing);
+        localStorage.setItem('olx_listings', JSON.stringify(existing));
+
+        // Kirim ke database MySQL via API
+        fetch('api/api_olx.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newListing)
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log('Berhasil disimpan ke DB:', data);
+        })
+        .catch(err => {
+            console.warn('Gagal simpan ke DB, tersimpan di localStorage:', err);
+        })
+        .finally(() => {
+            alert('Mobil Anda berhasil diunggah ke daftar Mobil Bekas!');
+            window.location.href = 'olx.html';
+        });
+    }
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+</html>

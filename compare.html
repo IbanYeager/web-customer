@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bandingkan Mobil Toyota - Lihat spesifikasi dan harga dua mobil Toyota secara berdampingan." />
+    <title>Tunas Toyota - Bandingkan Mobil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+    <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+    <script src="js/specs.js"></script>
+    </head>
+
+<body>
+    <div class="mobile-app">
+        <header class="header-customer">
+            <a href="mobil.html" class="header-back">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <div class="header-title">Bandingkan Mobil</div>
+            <div class="header-actions">
+                <button class="btn-share" onclick="sharePage('Bandingkan Mobil Toyota', 'Bandingkan spesifikasi mobil Toyota pilihanmu di sini!')">
+                    <i class="fa-solid fa-share-nodes"></i> Bagikan
+                </button>
+                <div class="bell-icon">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-title animate-fade-up">Bandingkan 2 Mobil</div>
+            <p class="page-subtitle animate-fade-up delay-1">Pilih dua mobil untuk melihat spesifikasi dan harga secara berdampingan.</p>
+
+            <div class="compare-container animate-fade-up delay-2">
+                <!-- Col 1 -->
+                <div class="compare-col">
+                    <select id="car1-select" class="compare-select">
+                        <option value="">Pilih Mobil 1...</option>
+                    </select>
+                    <!-- Variant Selector -->
+                    <select id="car1-variant" class="compare-select" style="display:none; font-size:11px;">
+                        <option value="">Pilih Varian...</option>
+                    </select>
+                    <!-- Transmisi -->
+                    <div id="car1-trans-container" class="trans-mini-toggle"></div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="compare-col">
+                    <select id="car2-select" class="compare-select">
+                        <option value="">Pilih Mobil 2...</option>
+                    </select>
+                    <!-- Variant Selector -->
+                    <select id="car2-variant" class="compare-select" style="display:none; font-size:11px;">
+                        <option value="">Pilih Varian...</option>
+                    </select>
+                    <!-- Transmisi -->
+                    <div id="car2-trans-container" class="trans-mini-toggle"></div>
+                </div>
+            </div>
+
+            <div id="compareResult" class="animate-fade-up delay-3" style="margin-top: 24px; display: none;">
+                <!-- Render VS Box Here -->
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+            <a href="mobil.html" class="nav-item active"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+            <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+            <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+            <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+        </nav>
+    </div>
+
+    <script>
+        let carsDataList = [];
+        let globalPricelist = [];
+
+        // State of selected variants
+        let car1State = { model: '', variant: '', trans: '', price: 0 };
+        let car2State = { model: '', variant: '', trans: '', price: 0 };
+
+        const formatRupiah = (angka) => {
+            if (!angka || angka <= 0) return '-';
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency', currency: 'IDR', minimumFractionDigits: 0
+            }).format(angka);
+        };
+
+        function renderCompareRow(icon, title, val1, val2) {
+            return `
+            <div style="margin-bottom: 16px;">
+                <div class="vs-row-title">
+                    <i class="fa-solid ${icon}"></i> ${title}
+                </div>
+                <div class="vs-values">
+                    <div class="vs-value left">${val1}</div>
+                    <div class="vs-value right">${val2}</div>
+                </div>
+            </div>
+        `;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const [resKatalog, resPricelist] = await Promise.all([
+                    fetch('api/api_katalog_mobil.php'),
+                    fetch('api/api_pricelist.php')
+                ]);
+                const json = await resKatalog.json();
+                const jsonPrice = await resPricelist.json();
+
+                if (jsonPrice.ok) {
+                    globalPricelist = jsonPrice.data;
+                }
+                if (json.ok) {
+                    carsDataList = json.data;
+                    populateSelects();
+                }
+            } catch (e) {
+                console.error("Gagal memuat data mobil:", e);
+            }
+
+            document.getElementById('car1-select').addEventListener('change', (e) => onModelChange(1, e.target.value));
+            document.getElementById('car2-select').addEventListener('change', (e) => onModelChange(2, e.target.value));
+
+            document.getElementById('car1-variant').addEventListener('change', (e) => onVariantChange(1, e.target.value));
+            document.getElementById('car2-variant').addEventListener('change', (e) => onVariantChange(2, e.target.value));
+        });
+
+        function populateSelects() {
+            const sel1 = document.getElementById('car1-select');
+            const sel2 = document.getElementById('car2-select');
+
+            carsDataList.forEach(car => {
+                const opt1 = document.createElement('option');
+                opt1.value = car.model;
+                opt1.textContent = car.model;
+                sel1.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = car.model;
+                opt2.textContent = car.model;
+                sel2.appendChild(opt2);
+            });
+        }
+
+        function onModelChange(colIdx, modelName) {
+            const state = colIdx === 1 ? car1State : car2State;
+            state.model = modelName;
+            state.variant = '';
+            state.trans = '';
+            state.price = 0;
+
+            const varSelect = document.getElementById(`car${colIdx}-variant`);
+            const transCont = document.getElementById(`car${colIdx}-trans-container`);
+
+            if (!modelName) {
+                varSelect.style.display = 'none';
+                transCont.innerHTML = '';
+                checkAndRenderCompare();
+                return;
+            }
+
+            varSelect.style.display = 'block';
+            const rawVariants = globalPricelist.filter(p => (p.model || '').trim().toLowerCase().startsWith(modelName.trim().toLowerCase()));
+
+            const groupedByTipe = {};
+            rawVariants.forEach(v => {
+                let typeName = (v.tipe_paket || v.type || '').trim();
+                if (typeName === '') return;
+                if (!groupedByTipe[typeName]) groupedByTipe[typeName] = {};
+
+                if (v.harga_mt > 0 && (!groupedByTipe[typeName]['M/T'] || v.harga_mt < groupedByTipe[typeName]['M/T'])) {
+                    groupedByTipe[typeName]['M/T'] = v.harga_mt;
+                }
+                if (v.harga_at > 0 && (!groupedByTipe[typeName]['A/T'] || v.harga_at < groupedByTipe[typeName]['A/T'])) {
+                    groupedByTipe[typeName]['A/T'] = v.harga_at;
+                }
+                if (!v.harga_mt && !v.harga_at && (v.harga || v.harga_display)) {
+                    let trans = v.transmisi || 'M/T';
+                    let price = v.harga_display || v.harga;
+                    if (!groupedByTipe[typeName][trans] || price < groupedByTipe[typeName][trans]) {
+                        groupedByTipe[typeName][trans] = price;
+                    }
+                }
+            });
+
+            const cardVariants = Object.keys(groupedByTipe);
+            varSelect.innerHTML = '<option value="">Pilih Varian...</option>' + cardVariants.map(t => `<option value="${t}">${t}</option>`).join('');
+            transCont.innerHTML = '';
+
+            checkAndRenderCompare();
+        }
+
+        function onVariantChange(colIdx, variantName) {
+            const state = colIdx === 1 ? car1State : car2State;
+            state.variant = variantName;
+            state.trans = '';
+            state.price = 0;
+
+            const transCont = document.getElementById(`car${colIdx}-trans-container`);
+            if (!variantName) {
+                transCont.innerHTML = '';
+                checkAndRenderCompare();
+                return;
+            }
+
+            const rawVariants = globalPricelist.filter(p => (p.model || '').trim().toLowerCase().startsWith(state.model.trim().toLowerCase()));
+            const tipeVariants = rawVariants.filter(p => (p.tipe_paket || p.type || '').trim() === variantName);
+
+            let uniqueTrans = {};
+            tipeVariants.forEach(v => {
+                if (v.harga_mt > 0 && (!uniqueTrans['M/T'] || v.harga_mt < uniqueTrans['M/T'])) uniqueTrans['M/T'] = v.harga_mt;
+                if (v.harga_at > 0 && (!uniqueTrans['A/T'] || v.harga_at < uniqueTrans['A/T'])) uniqueTrans['A/T'] = v.harga_at;
+                if (!v.harga_mt && !v.harga_at && (v.harga || v.harga_display)) {
+                    let trans = v.transmisi || 'M/T';
+                    let price = v.harga_display || v.harga;
+                    if (!uniqueTrans[trans] || price < uniqueTrans[trans]) uniqueTrans[trans] = price;
+                }
+            });
+
+            const transKeys = Object.keys(uniqueTrans);
+            transCont.innerHTML = transKeys.map((trans, i) => {
+                return `<button type="button" class="btn-trans${i === 0 ? ' active' : ''}" onclick="onTransChange(${colIdx}, '${trans}', ${uniqueTrans[trans]}, this)">${trans}</button>`;
+            }).join('');
+
+            if (transKeys.length > 0) {
+                state.trans = transKeys[0];
+                state.price = uniqueTrans[transKeys[0]];
+            }
+            checkAndRenderCompare();
+        }
+
+        function onTransChange(colIdx, trans, price, btnEl) {
+            const state = colIdx === 1 ? car1State : car2State;
+            state.trans = trans;
+            state.price = price;
+
+            const transCont = document.getElementById(`car${colIdx}-trans-container`);
+            transCont.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            checkAndRenderCompare();
+        }
+
+        function checkAndRenderCompare() {
+            const res = document.getElementById('compareResult');
+
+            if (car1State.model && car2State.model) {
+                res.style.display = 'block';
+
+                const m1 = car1State.model;
+                const m2 = car2State.model;
+                const t1 = car1State.variant;
+                const t2 = car2State.variant;
+
+                const name1 = t1 ? `${m1} <br><span style="font-size:11px; font-weight:600; color:var(--text-muted);">${t1} ${car1State.trans}</span>` : m1;
+                const name2 = t2 ? `${m2} <br><span style="font-size:11px; font-weight:600; color:var(--text-muted);">${t2} ${car2State.trans}</span>` : m2;
+
+                const c1Data = carsDataList.find(c => c.model === m1) || {};
+                const c2Data = carsDataList.find(c => c.model === m2) || {};
+
+                let p1Str = car1State.price > 0 ? formatRupiah(car1State.price) : `Mulai ${formatRupiah(c1Data.harga_mulai || 0)}`;
+                let p2Str = car2State.price > 0 ? formatRupiah(car2State.price) : `Mulai ${formatRupiah(c2Data.harga_mulai || 0)}`;
+
+                const s1 = typeof getUnitSpecs === 'function' ? getUnitSpecs(m1, t1) : { seats: '-', fuel: '-', engine: '-', transmisi: '-', penggerak: '-', fitur: '-' };
+                const s2 = typeof getUnitSpecs === 'function' ? getUnitSpecs(m2, t2) : { seats: '-', fuel: '-', engine: '-', transmisi: '-', penggerak: '-', fitur: '-' };
+
+                if (car1State.trans) s1.transmisi = car1State.trans;
+                if (car2State.trans) s2.transmisi = car2State.trans;
+
+                const i1 = c1Data.brosur_gambar || `image/mobil/${c1Data.model ? c1Data.model.toLowerCase().replace(/ /g, '-') : ''}.webp`;
+                const i2 = c2Data.brosur_gambar || `image/mobil/${c2Data.model ? c2Data.model.toLowerCase().replace(/ /g, '-') : ''}.webp`;
+
+                res.innerHTML = `
+                <div class="vs-card">
+                    <div class="vs-head">
+                        <div class="vs-side left">
+                            <div class="vs-img-wrap">
+                                <img src="${i1}" onerror="this.src='image/mobil/avanza.webp'">
+                            </div>
+                            <h4>${name1}</h4>
+                        </div>
+
+                        <div class="vs-badge">VS</div>
+
+                        <div class="vs-side right">
+                            <div class="vs-img-wrap">
+                                <img src="${i2}" onerror="this.src='image/mobil/avanza.webp'">
+                            </div>
+                            <h4>${name2}</h4>
+                        </div>
+                    </div>
+
+                    <div style="padding: 16px; background: var(--bg-card);">
+                        ${renderCompareRow('fa-money-bill-wave', 'HARGA', p1Str, p2Str)}
+                    </div>
+
+                    <div style="padding: 16px; background: var(--bg-surface);">
+                        ${renderCompareRow('fa-users', 'KAPASITAS KURSI', s1.seats, s2.seats)}
+                        ${renderCompareRow('fa-gas-pump', 'BAHAN BAKAR', s1.fuel, s2.fuel)}
+                        ${renderCompareRow('fa-gauge-high', 'KAPASITAS MESIN', s1.engine, s2.engine)}
+                        ${renderCompareRow('fa-gear', 'TRANSMISI', s1.transmisi, s2.transmisi)}
+                        ${renderCompareRow('fa-car', 'PENGGERAK', s1.penggerak, s2.penggerak)}
+                    </div>
+
+                    <div style="text-align:center; padding:16px; background:linear-gradient(90deg, rgba(37,99,235,0.03), var(--primary-red-subtle)); border-top:1px solid var(--border-light);">
+                    <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--text-dark); letter-spacing:1px; margin-bottom:16px;">
+                        <i class="fa-solid fa-star" style="color:var(--accent-orange);"></i> FITUR UNGGULAN
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                        <div style="display:flex; flex-direction:column; gap:8px; align-items:center; padding-right:8px; border-right:1px dashed rgba(0,0,0,0.1);">
+                            ${s1.fitur.split(',').map(f => `<span class="vs-feature-chip left">${f.trim()}</span>`).join('')}
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:8px; align-items:center; padding-left:8px;">
+                            ${s2.fitur.split(',').map(f => `<span class="vs-feature-chip right">${f.trim()}</span>`).join('')}
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            `;
+            } else {
+                res.style.display = 'none';
+            }
+        }
+
+
+    </script>
+
+    <!-- Global FAB -->
+    <a href="#" class="global-fab" onclick="hubungiAI('Halo, saya butuh bantuan perbandingan mobil'); return false;">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+
+</html>

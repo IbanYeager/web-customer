@@ -7,24 +7,33 @@ header("Access-Control-Allow-Headers: Content-Type");
 // Jika request OPTIONS (CORS preflight), kirim respons kosong dan selesai
 if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') exit;
 
-require_once 'koneksi.php'; // Pakai require_once
+require_once 'koneksi.php';
 
 $data = json_decode(file_get_contents("php://input"));
 
-if (isset($data->customer_name) && isset($data->message)) {
-    $name = $conn->real_escape_string($data->customer_name);
-    $type = isset($data->complaint_type) ? $conn->real_escape_string($data->complaint_type) : 'Layanan';
-    $msg  = $conn->real_escape_string($data->message);
+if (isset($data->customer_name) && isset($data->message)
+    && trim($data->customer_name) !== '' && trim($data->message) !== '') {
 
-    $sql = "INSERT INTO complaints (customer_name, complaint_type, message, status) 
-            VALUES ('$name', '$type', '$msg', 'Menunggu')";
+    $name = trim($data->customer_name);
+    $type = isset($data->complaint_type) && trim($data->complaint_type) !== ''
+        ? trim($data->complaint_type) : 'Layanan';
+    $msg  = trim($data->message);
 
-    if ($conn->query($sql) === TRUE) {
+    $stmt = $conn->prepare(
+        "INSERT INTO complaints (customer_name, complaint_type, message, status)
+         VALUES (?, ?, ?, 'Menunggu')"
+    );
+    $stmt->bind_param('sss', $name, $type, $msg);
+
+    if ($stmt->execute()) {
         echo json_encode(["ok" => true, "message" => "Komplain berhasil dikirim!"]);
     } else {
-        echo json_encode(["ok" => false, "message" => "Query Error: " . $conn->error]);
+        http_response_code(500);
+        echo json_encode(["ok" => false, "message" => "Gagal menyimpan komplain."]);
     }
+    $stmt->close();
 } else {
+    http_response_code(400);
     echo json_encode(["ok" => false, "message" => "Data tidak lengkap"]);
 }
 $conn->close();

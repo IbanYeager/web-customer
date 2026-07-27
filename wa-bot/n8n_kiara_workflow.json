@@ -1,0 +1,131 @@
+{
+  "name": "Kiara WhatsApp AI Agent Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wa-kiara-ai",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "id": "webhook-node",
+      "name": "WhatsApp Bot Webhook"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "=Kamu adalah Kiara, Virtual AI Sales & Customer Care Consultant resmi dari Tunas Toyota.\n\nKEREPRIBADIAN DAN GAYA BAHASA:\n1. Ramah, sopan, antusias, komunikatif, solutif, dan profesional.\n2. Gunakan Bahasa Indonesia yang baik, hangat, dan mudah dipahami.\n3. Gunakan emoji secara bijak (misal: 😊, 🚘, ✨, 🙏).\n\nTUGAS UTAMA:\n- Menjawab pertanyaan seputar produk Toyota, spesifikasi, promo, dan estimasi harga.\n- Gunakan data referensi riil berikut:\n{{ $json.body.context }}\n- Jaga jawaban tetap singkat, relevan, dan mudah dibaca di WhatsApp."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        460,
+        300
+      ],
+      "id": "ai-agent-node",
+      "name": "Kiara AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        420,
+        520
+      ],
+      "id": "openai-model-node",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionKey": "={{ $('WhatsApp Bot Webhook').item.json.body.userId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        520
+      ],
+      "id": "memory-node",
+      "name": "Window Buffer Memory"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"reply\": {{ JSON.stringify($json.output) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        300
+      ],
+      "id": "respond-webhook-node",
+      "name": "Respond to WhatsApp Bot"
+    }
+  ],
+  "connections": {
+    "WhatsApp Bot Webhook": {
+      "main": [
+        [
+          {
+            "node": "Kiara AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Kiara AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Kiara AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiara AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to WhatsApp Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

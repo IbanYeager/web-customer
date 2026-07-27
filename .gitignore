@@ -1,0 +1,17 @@
+# Dependency folders
+node_modules/
+wa-bot/node_modules/
+
+# Environment and secrets
+.env
+wa-bot/.env
+
+# WhatsApp Web Session Cache (Private authentication session)
+wa-bot/.wwebjs_auth/
+wa-bot/.wwebjs_cache/
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kalkulator Simulasi Kredit Toyota - Hitung estimasi DP dan cicilan bulanan mobil Toyota impian Anda." />
+  <title>Tunas Toyota - Simulasi Kredit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/customer-pov.css?v=10.2">
+  <script src="js/theme.js?v=6.3"></script>
+  <script src="js/utils.js?v=6.3"></script>
+  <script src="js/layout.js?v=10.1" defer></script>
+  <script src="js/notif.js"></script>
+  <script src="js/specs.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+<body>
+  <div class="mobile-app">
+    <header class="header-customer">
+      <a href="mobil.html" class="header-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <div class="header-title">Simulasi Kredit</div>
+      <div class="header-actions">
+        <div class="bell-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+        <div class="page-title animate-fade-up">Kalkulator Interaktif</div>
+        <p class="page-subtitle animate-fade-up delay-1">Hitung estimasi DP dan cicilan per bulan untuk mobil Toyota impian Anda.</p>
+
+        <!-- Toggle Mode -->
+        <div class="insurance-toggle animate-fade-up delay-1" style="margin-bottom: 24px; margin-top: 0;">
+            <button class="insurance-btn active" id="mode-normal-btn" onclick="switchCalcMode('normal')"><i class="fa-solid fa-calculator" style="margin-bottom:4px; display:block; font-size:16px;"></i> Hitung Angsuran</button>
+            <button class="insurance-btn" id="mode-budget-btn" onclick="switchCalcMode('budget')"><i class="fa-solid fa-wallet" style="margin-bottom:4px; display:block; font-size:16px;"></i> Sesuaikan Budget</button>
+        </div>
+
+        <div class="card animate-fade-up delay-2" id="calc-normal-mode">
+            <div class="form-group">
+                <label class="form-label">Pilih Mobil</label>
+                <div class="searchable-dropdown" id="carDropdownContainer">
+                    <input type="text" id="calcCarSearch" placeholder="Cari mobil impian Anda..." class="search-input-field" autocomplete="off">
+                    <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    <div class="dropdown-options" id="carOptionsList">
+                        <!-- Options populated by JS -->
+                    </div>
+                </div>
+                <input type="hidden" id="calcCar" value="">
+                <div id="carPriceDisplay" class="form-hint" style="font-weight:600;"></div>
+            </div>
+
+            <div style="margin-bottom: 16px; margin-top: 24px;">
+                <div class="slider-header">
+                    <label class="form-label" style="margin-bottom:0;">Uang Muka (DP)</label>
+                    <span id="dpValText" class="slider-value">20%</span>
+                </div>
+                <input type="range" id="dpSlider" min="20" max="50" step="5" value="20" class="range-slider">
+                <div class="slider-scale">
+                    <span>20%</span><span>50%</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 16px; margin-top: 24px;">
+                <div class="slider-header">
+                    <label class="form-label" style="margin-bottom:0;">Tenor (Bulan)</label>
+                    <span id="tenorValText" class="slider-value">60 Bulan</span>
+                </div>
+                <input type="range" id="tenorSlider" min="12" max="60" step="12" value="60" class="range-slider">
+                <div class="slider-scale">
+                    <span>12</span><span>24</span><span>36</span><span>48</span><span>60</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label class="form-label">Pilih Asuransi (Estimasi)</label>
+                <div class="insurance-toggle">
+                    <button class="insurance-btn active" id="btn-ins-comp" onclick="setInsurance('comp')">Comprehensive<br><span style="font-size:9px; font-weight:500;">(All-Risk)</span></button>
+                    <button class="insurance-btn" id="btn-ins-tlo" onclick="setInsurance('tlo')">TLO<br><span style="font-size:9px; font-weight:500;">(Total Loss Only)</span></button>
+                </div>
+            </div>
+
+            <div id="capture-area">
+                <div class="result-box">
+                    <div class="chart-container">
+                        <canvas id="kreditChart"></canvas>
+                        <div class="chart-center-text">Proporsi<br>Kredit</div>
+                    </div>
+
+                    <div class="result-label">Estimasi Angsuran per Bulan</div>
+                    <div class="result-value" id="resAngsuran" data-val="0">Rp 0</div>
+                    <div class="result-row">
+                        <div class="result-sub">
+                            <div class="result-label">Total Uang Muka (TDP)</div>
+                            <div class="result-sub-val" id="resDp" data-val="0">Rp 0</div>
+                        </div>
+                        <div class="result-sub" style="text-align:right;">
+                            <div class="result-label">Bunga Flat</div>
+                            <div class="result-sub-val">6% / thn</div>
+                        </div>
+                    </div>
+
+                    <div class="tdp-accordion">
+                        <div class="tdp-header" onclick="toggleTdp()">
+                            <span><i class="fa-solid fa-list-ul"></i> Lihat Rincian TDP</span>
+                            <i class="fa-solid fa-chevron-down" id="tdp-chevron" style="transition:0.3s"></i>
+                        </div>
+                        <div class="tdp-body" id="tdp-body">
+                            <div class="tdp-row"><span>DP Murni:</span><span id="det-dp">Rp 0</span></div>
+                            <div class="tdp-row"><span>Angsuran Ke-1:</span><span id="det-angs">Rp 0</span></div>
+                            <div class="tdp-row"><span>Asuransi (Estimasi):</span><span id="det-asuransi">Rp 0</span></div>
+                            <div class="tdp-row"><span>Biaya Admin & Polis:</span><span id="det-admin">Rp 0</span></div>
+                        </div>
+                    </div>
+
+                    <table class="compare-table" id="compare-table">
+                        <!-- Filled via JS -->
+                    </table>
+
+                    <div style="font-size:9px; color:rgba(255,255,255,0.7); margin-top:16px; text-align:center;">
+                        *Simulasi ini hanya estimasi. Harga dan bunga dapat berubah sewaktu-waktu tanpa pemberitahuan.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0;">
+                <button class="btn-white" style="width:100%; justify-content:center; padding:14px; margin-top:16px; border:1px solid var(--border-color); color:var(--text-dark);" onclick="hubungiWA()">
+                    <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:18px;"></i> Konsultasi via WhatsApp
+                </button>
+                <button class="btn-download" onclick="downloadSimulation()">
+                    <i class="fa-solid fa-download"></i> Unduh Ringkasan Simulasi
+                </button>
+            </div>
+        </div>
+
+        <!-- Mode Sesuaikan Budget -->
+        <div class="card animate-fade-up delay-2" id="calc-budget-mode" style="display:none;">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label">Budget DP Maksimal (Rp)</label>
+                <input type="text" id="budgetDpInput" class="search-input-field" placeholder="Contoh: 50.000.000" onkeyup="formatRupiahInput(this)">
+            </div>
+            <div class="form-group" style="margin-bottom: 24px;">
+                <label class="form-label">Sanggup Cicil Berapa per Bulan? (Rp)</label>
+                <input type="text" id="budgetCicilanInput" class="search-input-field" placeholder="Contoh: 3.000.000" onkeyup="formatRupiahInput(this)">
+            </div>
+            <button class="btn-red" style="width:100%; padding:14px;" onclick="cariSesuaiBudget()"><i class="fa-solid fa-magnifying-glass-dollar"></i> Cari Mobil Sesuai Budget</button>
+
+            <div id="budget-results" style="margin-top: 24px;">
+                <!-- Diberikan list mobil yg direkomendasikan -->
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="mobil.html" class="nav-item active"><i class="fa-solid fa-car"></i><span>Mobil</span></a>
+      <a href="pricelist.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>PriceList</span></a>
+      <a href="promo.html" class="nav-item"><i class="fa-solid fa-percent"></i><span>Promo</span></a>
+      <a href="merchandise.html" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Merch</span></a>
+    </nav>
+  </div>
+
+  <script>
+    const BUNGA_TAHUNAN = 0.06; // 6%
+    const ASURANSI_COMP = 0.03; // 3% per tahun
+    const ASURANSI_TLO = 0.015; // 1.5% per tahun
+    const ADMIN_FEE = 3000000;  // Rp 3.000.000 flat
+
+    let carsData = {};
+    let carListArray = [];
+    let currentInsurance = 'comp';
+    let chartInstance = null;
+    let tdpOpen = false;
+
+    // Animasi Angka
+    function animateValue(obj, start, end, duration) {
+        if (!obj) return;
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            // Ease out quad
+            const easeProgress = progress * (2 - progress);
+            const currentVal = Math.floor(easeProgress * (end - start) + start);
+            obj.innerHTML = formatRupiah(currentVal);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            } else {
+                obj.innerHTML = formatRupiah(end);
+                obj.setAttribute('data-val', end);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    window.setInsurance = function(type) {
+        currentInsurance = type;
+        document.getElementById('btn-ins-comp').classList.toggle('active', type === 'comp');
+        document.getElementById('btn-ins-tlo').classList.toggle('active', type === 'tlo');
+        calculate();
+    };
+
+    window.toggleTdp = function() {
+        tdpOpen = !tdpOpen;
+        const body = document.getElementById('tdp-body');
+        const chev = document.getElementById('tdp-chevron');
+        if (tdpOpen) {
+            body.classList.add('open');
+            chev.style.transform = 'rotate(180deg)';
+        } else {
+            body.classList.remove('open');
+            chev.style.transform = 'rotate(0deg)';
+        }
+    };
+
+    function initChart() {
+        const ctx = document.getElementById('kreditChart').getContext('2d');
+        chartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['DP', 'Pokok Hutang', 'Total Bunga'],
+                datasets: [{
+                    data: [1, 1, 1],
+                    backgroundColor: ['#ffffff', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0.3)'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + formatRupiahShort(context.raw);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        initChart();
+        const dpSlider = document.getElementById('dpSlider');
+        const tenorSlider = document.getElementById('tenorSlider');
+
+        const searchInput = document.getElementById('calcCarSearch');
+        const hiddenInput = document.getElementById('calcCar');
+        const optionsList = document.getElementById('carOptionsList');
+        const dropdownContainer = document.getElementById('carDropdownContainer');
+
+        // Populate cars from API
+        try {
+            const res = await fetch('api/api_katalog_mobil.php?kategori=REGULAR');
+            const json = await res.json();
+            if (json.ok) {
+                json.data.forEach(car => {
+                    if (car.harga_mulai > 0) {
+                        carsData[car.model] = { harga: car.harga_mulai };
+                        carListArray.push(car);
+                    }
+                });
+                renderDropdownOptions(carListArray);
+            }
+        } catch (e) {
+            console.error("Gagal memuat data mobil:", e);
+        }
+
+        // Dropdown Logic
+        function renderDropdownOptions(items) {
+            optionsList.innerHTML = '';
+            if (items.length === 0) {
+                optionsList.innerHTML = '<div class="no-results">Mobil tidak ditemukan</div>';
+                return;
+            }
+            items.forEach(car => {
+                const div = document.createElement('div');
+                div.className = 'dropdown-item';
+                div.innerHTML = `<span>${car.model}</span><span class="car-price-hint">Mulai ${formatRupiahShort(car.harga_mulai)}</span>`;
+                div.addEventListener('click', () => {
+                    selectCar(car.model);
+                });
+                optionsList.appendChild(div);
+            });
+        }
+
+        function selectCar(model) {
+            hiddenInput.value = model;
+            searchInput.value = model;
+            dropdownContainer.classList.remove('open');
+            calculate();
+        }
+
+        searchInput.addEventListener('focus', () => {
+            dropdownContainer.classList.add('open');
+            searchInput.select();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            dropdownContainer.classList.add('open');
+            const val = e.target.value.toLowerCase();
+            const filtered = carListArray.filter(car => car.model.toLowerCase().includes(val));
+            renderDropdownOptions(filtered);
+
+            // If input is cleared, clear hidden value
+            if(val === '') {
+                hiddenInput.value = '';
+                calculate();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dropdownContainer.contains(e.target)) {
+                dropdownContainer.classList.remove('open');
+                // Auto fill if exact match, or reset to hidden input
+                const currentVal = hiddenInput.value;
+                if (currentVal && carsData[currentVal]) {
+                    searchInput.value = currentVal;
+                } else {
+                    searchInput.value = '';
+                    hiddenInput.value = '';
+                }
+            }
+        });
+
+        // Pre-select if URL has ?car=X
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('car') && carsData[params.get('car')]) {
+            selectCar(params.get('car'));
+        }
+
+        // Listeners
+        dpSlider.addEventListener('input', calculate);
+        tenorSlider.addEventListener('input', calculate);
+
+        // Slider color fill update
+        const updateSliderStyle = (slider) => {
+            const val = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+            slider.style.background = `linear-gradient(to right, var(--primary-red) ${val}%, var(--border-color) ${val}%)`;
+        };
+
+        dpSlider.addEventListener('input', () => updateSliderStyle(dpSlider));
+        tenorSlider.addEventListener('input', () => updateSliderStyle(tenorSlider));
+
+        // Initial setup
+        updateSliderStyle(dpSlider);
+        updateSliderStyle(tenorSlider);
+
+        calculate();
+    });
+
+    const formatRupiah = (angka) => {
+        if (!angka || angka <= 0) return '-';
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency', currency: 'IDR', minimumFractionDigits: 0
+        }).format(angka);
+    };
+
+    const formatRupiahShort = (angka) => {
+        if (!angka || angka <= 0) return '-';
+        const juta = angka / 1000000;
+        return 'Rp ' + juta.toFixed(1).replace('.0', '') + ' Jt';
+    };
+
+    function calculate() {
+        const model = document.getElementById('calcCar').value || document.getElementById('calcCarSearch').value;
+        const hiddenVal = document.getElementById('calcCar').value;
+        // Gunakan hiddenVal jika ada (karena valid dari opsi dropdown)
+        const targetModel = hiddenVal || model;
+
+        const dpPercent = parseInt(document.getElementById('dpSlider').value);
+        const tenorBulan = parseInt(document.getElementById('tenorSlider').value);
+
+        document.getElementById('dpValText').textContent = `${dpPercent}%`;
+        document.getElementById('tenorValText').textContent = `${tenorBulan} Bulan`;
+
+        if (!targetModel || !carsData[targetModel]) {
+            return;
+        }
+
+        const hargaOtr = carsData[targetModel].harga;
+        document.getElementById('carPriceDisplay').textContent = `Harga OTR: ${formatRupiah(hargaOtr)}`;
+
+        const dpNominal = hargaOtr * (dpPercent / 100);
+        const pokokHutang = hargaOtr - dpNominal;
+
+        const lamaTahun = tenorBulan / 12;
+        const totalBunga = pokokHutang * BUNGA_TAHUNAN * lamaTahun;
+
+        const totalHutang = pokokHutang + totalBunga;
+        const angsuranBulan = totalHutang / tenorBulan;
+
+        // Asuransi
+        const insRate = currentInsurance === 'comp' ? ASURANSI_COMP : ASURANSI_TLO;
+        const asuransiTotal = hargaOtr * insRate * lamaTahun;
+
+        // TDP = DP + Angsuran Pertama + Asuransi + Admin
+        const totalBayarAwal = dpNominal + angsuranBulan + asuransiTotal + ADMIN_FEE;
+
+        // Update Chart
+        if (chartInstance) {
+            chartInstance.data.datasets[0].data = [totalBayarAwal, pokokHutang, totalBunga];
+            chartInstance.update();
+        }
+
+        // Animate Numbers
+        const elAngsuran = document.getElementById('resAngsuran');
+        const oldAngs = parseInt(elAngsuran.getAttribute('data-val')) || 0;
+        animateValue(elAngsuran, oldAngs, angsuranBulan, 600);
+
+        const elDp = document.getElementById('resDp');
+        const oldDp = parseInt(elDp.getAttribute('data-val')) || 0;
+        animateValue(elDp, oldDp, totalBayarAwal, 600);
+
+        // Update Rincian TDP
+        document.getElementById('det-dp').textContent = formatRupiah(dpNominal);
+        document.getElementById('det-angs').textContent = formatRupiah(angsuranBulan);
+        document.getElementById('det-asuransi').textContent = formatRupiah(asuransiTotal);
+        document.getElementById('det-admin').textContent = formatRupiah(ADMIN_FEE);
+
+        // Build Compare Table
+        let tableHtml = `<tr><th>Tenor</th><th>Angsuran</th><th>TDP</th></tr>`;
+        [12, 24, 36, 48, 60].forEach(t => {
+            const lt = t / 12;
+            const tb = pokokHutang * BUNGA_TAHUNAN * lt;
+            const angs = (pokokHutang + tb) / t;
+            const asr = hargaOtr * insRate * lt;
+            const tdp = dpNominal + angs + asr + ADMIN_FEE;
+
+            const activeCls = t === tenorBulan ? 'class="active-tenor"' : '';
+            tableHtml += `<tr ${activeCls}><td>${t} Bln</td><td>${formatRupiahShort(angs)}</td><td>${formatRupiahShort(tdp)}</td></tr>`;
+        });
+        document.getElementById('compare-table').innerHTML = tableHtml;
+    }
+
+    window.downloadSimulation = function() {
+        const captureArea = document.getElementById('capture-area');
+
+        html2canvas(captureArea, {
+            scale: 2, // High resolution
+            backgroundColor: null,
+            useCORS: true
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `Simulasi_TunasToyota.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    };
+
+    function hubungiWA() {
+        const model = document.getElementById('calcCar').value;
+        const dpPercent = document.getElementById('dpSlider').value;
+        const tenor = document.getElementById('tenorSlider').value;
+        const dpNominal = document.getElementById('resDp').textContent;
+        const angsuran = document.getElementById('resAngsuran').textContent;
+
+
+        let pesan = `Halo, saya tertarik dengan simulasi kredit berikut:%0A%0A`;
+        pesan += `*Mobil:* ${model}%0A`;
+        pesan += `*DP:* ${dpPercent}%25 (${dpNominal})%0A`;
+        pesan += `*Tenor:* ${tenor} Bulan%0A`;
+        pesan += `*Estimasi Angsuran:* ${angsuran}/bulan%0A%0A`;
+        pesan += `Bisa tolong berikan penawaran resmi dan info persyaratannya?`;
+
+        const url = `https://wa.me/${NOMOR_WA_AI}?text=${pesan}`;
+        window.open(url, '_blank');
+    }
+
+    // Logic Sesuaikan Budget
+    function formatRupiahInput(input) {
+        let value = input.value.replace(/[^,\d]/g, '').toString();
+        let split = value.split(',');
+        let sisa = split[0].length % 3;
+        let rupiah = split[0].substr(0, sisa);
+        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            let separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+
+        rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
+        input.value = rupiah;
+    }
+
+    function switchCalcMode(mode) {
+        if (mode === 'normal') {
+            document.getElementById('mode-normal-btn').classList.add('active');
+            document.getElementById('mode-budget-btn').classList.remove('active');
+            document.getElementById('calc-normal-mode').style.display = 'block';
+            document.getElementById('calc-budget-mode').style.display = 'none';
+        } else {
+            document.getElementById('mode-budget-btn').classList.add('active');
+            document.getElementById('mode-normal-btn').classList.remove('active');
+            document.getElementById('calc-budget-mode').style.display = 'block';
+            document.getElementById('calc-normal-mode').style.display = 'none';
+        }
+    }
+
+    function cariSesuaiBudget() {
+        const bdgDp = parseFloat(document.getElementById('budgetDpInput').value.replace(/[^0-9]/g, ''));
+        const bdgCicil = parseFloat(document.getElementById('budgetCicilanInput').value.replace(/[^0-9]/g, ''));
+        const resCont = document.getElementById('budget-results');
+
+        if (!bdgDp || !bdgCicil) {
+            resCont.innerHTML = `<div style="text-align:center; padding:20px; color:var(--primary-red); font-weight:600; background:var(--primary-red-subtle); border-radius:12px;">Mohon isi kedua nominal budget terlebih dahulu.</div>`;
+            return;
+        }
+
+        resCont.innerHTML = `<div style="text-align:center; color:var(--text-muted);"><i class="fa-solid fa-circle-notch fa-spin"></i> Mencari rekomendasi terbaik...</div>`;
+
+        setTimeout(() => {
+            let recommendations = [];
+
+            // Loop all cars to see if any tenor fits the budget
+            carListArray.forEach(car => {
+                const hargaOtr = car.harga_mulai;
+                if (!hargaOtr) return;
+
+                // Let's assume max DP they can pay is bdgDp.
+                // We check if 20% of OTR is <= bdgDp
+                const minDpReq = hargaOtr * 0.20;
+                if (minDpReq > bdgDp) return; // Cannot even afford minimum DP
+
+                // Assuming they pay exactly bdgDp as DP
+                const dpNominal = bdgDp > (hargaOtr * 0.5) ? (hargaOtr * 0.5) : bdgDp; // Max DP usually 50%
+                const pokokHutang = hargaOtr - dpNominal;
+
+                // Check against 60 months (cheapest per month)
+                const tenorBulan = 60;
+                const lamaTahun = tenorBulan / 12;
+                const totalBunga = pokokHutang * BUNGA_TAHUNAN * lamaTahun;
+                const angsuranBulan = (pokokHutang + totalBunga) / tenorBulan;
+
+                if (angsuranBulan <= bdgCicil) {
+                    recommendations.push({
+                        model: car.model,
+                        img: car.brosur_gambar || `image/mobil/${getUnitImage(car.model)}`,
+                        angsuran: angsuranBulan,
+                        dp: dpNominal,
+                        tenor: tenorBulan
+                    });
+                }
+            });
+
+            // Sort by most expensive car they can afford
+            recommendations.sort((a,b) => b.angsuran - a.angsuran);
+
+            if (recommendations.length === 0) {
+                resCont.innerHTML = `
+                    <div class="empty-state" style="background:var(--bg-surface); border-radius:12px; padding:30px 20px;">
+                        <i class="fa-solid fa-face-frown-open"></i>
+                        <p style="font-weight:700; color:var(--text-dark); margin:0;">Belum ada mobil yang cocok.</p>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Coba naikkan budget cicilan per bulan atau DP Anda.</p>
+                    </div>`;
+                return;
+            }
+
+            let html = `<div style="font-weight:800; color:var(--text-dark); margin-bottom:16px;">
+                            Ditemukan ${recommendations.length} mobil yang cocok:
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:12px;">`;
+
+            recommendations.slice(0, 5).forEach(rec => { // Top 5
+                html += `
+                    <div class="budget-rec-card">
+                        <img src="${rec.img}" onerror="this.src='image/mobil/avanza.webp'" style="width:80px; height:60px; object-fit:contain;">
+                        <div style="flex:1;">
+                            <div style="font-weight:800; font-size:14px; color:var(--primary-blue);">${rec.model}</div>
+                            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Cicilan: <span style="font-weight:800; color:var(--primary-red);">${formatRupiahShort(rec.angsuran)}</span> /bln</div>
+                            <div style="font-size:10px; color:var(--text-muted);">TDP: ${formatRupiahShort(rec.dp)}</div>
+                        </div>
+                        <button onclick="window.location.href='kalkulator.html?car=${encodeURIComponent(rec.model)}'" style="background:var(--primary-red-subtle); color:var(--primary-red); border:none; padding:8px 12px; border-radius:8px; font-weight:700; font-size:11px; cursor:pointer;">
+                            Rincian
+                        </button>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            resCont.innerHTML = html;
+        }, 800);
+    }
+  </script>
+  <script src="js/interactions.js?v=9.1"></script>
+  <script src="js/alive.js?v=9.0"></script>
+  <script src="js/global-premium.js"></script>
+</body>
+</html>
